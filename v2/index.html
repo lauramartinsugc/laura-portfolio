@@ -449,7 +449,11 @@
   .hero-photo img { will-change: transform; }
 
   /* Category chips replace the long list of category cards */
-  #categories { padding-bottom: 0; }
+  .cat.on { background: var(--plum); box-shadow: 0 24px 40px -20px rgba(79,63,80,.6); }
+  .cat.on h3, .cat.on p { color: #fff; }
+  .cat.on .n { color: var(--mint); }
+  .cat.on::after { content: '↓'; color: #fff; }
+  .vid video[poster] { background: #2a2030; }
   .chips-bar { position: sticky; top: 62px; z-index: 40; padding: 14px 0; margin-top: 34px;
     background: rgba(250,248,244,.94); backdrop-filter: blur(12px); }
   .chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
@@ -592,11 +596,11 @@
   <div class="wrap">
     <span class="label reveal">Categories</span>
     <h2 class="reveal">Content that moves your brand forward</h2>
+    <div class="cats" id="cats"></div>
   </div>
-  <div class="chips-bar"><div class="wrap"><div class="chips" id="cats" role="tablist" aria-label="Categories"></div></div></div>
-  <div id="galleries"></div>
-  </section>
+</section>
 
+<div id="galleries"></div>
 
 <section class="section results" id="results">
   <div class="wrap">
@@ -609,10 +613,10 @@
         <div class="big">401K</div>
         <div class="sub">reach in 13 days</div>
         <div class="case-vids single">
-          <div class="vid case-vimeo">
-            <div class="vid-frame vimeo-frame">
-              <iframe src="https://player.vimeo.com/video/1252711891?api=1&title=0&byline=0&portrait=0&playsinline=1&controls=0&color=6e5a6e" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-              <button class="vimeo-play" type="button" aria-label="Play video"><span>▶</span></button>
+          <div class="vid">
+            <div class="vid-frame">
+              <video src="../videos/cepsa-1.mp4" poster="../videos/cepsa-1.jpg" preload="none" playsinline></video>
+              <div class="play"><span>▶</span></div>
             </div>
           </div>
         </div>
@@ -779,80 +783,79 @@
   const CATEGORIES = [
     { id: 'technology', name: 'Technology & Apps', desc: 'Show your app in action and turn curious viewers into users.',
       videos: [
-        { title: 'Greenscreen Concept', sub: 'English', vimeo: '1252712032' },
-        { title: 'A Day in the Life', sub: 'Portuguese', brand: 'ubereats', vimeo: '1252711925' },
-        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'dogpack', vimeo: '1252946509' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252946884' },
-        { title: 'Street Interview', sub: 'Portuguese', vimeo: '1252712043' }
+        { title: 'Greenscreen Concept', sub: 'English', src: '../videos/technology-1.mp4', poster: '../videos/technology-1.jpg' },
+        { title: 'A Day in the Life', sub: 'Portuguese', brand: 'ubereats', src: '../videos/technology-2.mp4', poster: '../videos/technology-2.jpg' },
+        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'dogpack', src: '../videos/technology-3.mp4', poster: '../videos/technology-3.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/technology-4.mp4', poster: '../videos/technology-4.jpg' },
+        { title: 'Street Interview', sub: 'Portuguese', src: '../videos/technology-5.mp4', poster: '../videos/technology-5.jpg' }
       ] },
     { id: 'skincare', name: 'Skincare', desc: 'Real routines that show your skincare working, from first use to daily ritual.',
       videos: [
-        { title: 'Girl Hack', sub: 'Portuguese', vimeo: '1252711873' },
-        { title: 'Bodycare Routine', sub: 'Portuguese', vimeo: '1252711832' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252711843' },
-        { title: 'A Day in My Life', sub: 'Portuguese', vimeo: '1252711835' },
-        { title: 'Product Demo', sub: 'Portuguese', vimeo: '1252711852' }
+        { title: 'Girl Hack', sub: 'Portuguese', src: '../videos/skincare-1.mp4', poster: '../videos/skincare-1.jpg' },
+        { title: 'Bodycare Routine', sub: 'Portuguese', src: '../videos/skincare-2.mp4', poster: '../videos/skincare-2.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/skincare-3.mp4', poster: '../videos/skincare-3.jpg' },
+        { title: 'A Day in My Life', sub: 'Portuguese', src: '../videos/skincare-4.mp4', poster: '../videos/skincare-4.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/skincare-5.mp4', poster: '../videos/skincare-5.jpg' }
       ] },
     { id: 'makeup', name: 'Makeup', desc: 'Aesthetic, real looks that make your products the ones people want to try.',
       videos: [
-        { title: 'Product Showcase', sub: 'Portuguese', vimeo: '1252711787' },
-        { title: 'GRWM', sub: 'Portuguese', vimeo: '1252711789' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', vimeo: '1252711797' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', vimeo: '1252711817' },
-        { title: 'Organic Content', sub: 'Portuguese', vimeo: '1252711824' }
+        { title: 'Product Showcase', sub: 'Portuguese', src: '../videos/makeup-1.mp4', poster: '../videos/makeup-1.jpg' },
+        { title: 'GRWM', sub: 'Portuguese', src: '../videos/makeup-2.mp4', poster: '../videos/makeup-2.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-3.mp4', poster: '../videos/makeup-3.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-4.mp4', poster: '../videos/makeup-4.jpg' }
       ] },
     { id: 'haircare', name: 'Haircare', desc: 'Styling and routine videos that show your haircare working on real hair.',
       videos: [
-        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', vimeo: '1252711730' },
-        { title: 'Kit Demonstration', sub: 'Portuguese', vimeo: '1252711751' },
-        { title: 'Trend', sub: 'English', vimeo: '1252711750' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252711758' }
+        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', src: '../videos/haircare-1.mp4', poster: '../videos/haircare-1.jpg' },
+        { title: 'Kit Demonstration', sub: 'Portuguese', src: '../videos/haircare-2.mp4', poster: '../videos/haircare-2.jpg' },
+        { title: 'Trend', sub: 'English', src: '../videos/haircare-3.mp4', poster: '../videos/haircare-3.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/haircare-4.mp4', poster: '../videos/haircare-4.jpg' }
       ] },
     { id: 'in-store', name: 'In-Store', desc: 'Turn store visits into footfall with content that shows your space and service.',
       videos: [
-        { title: 'Product Finds', sub: 'Portuguese', vimeo: '1252711624' },
-        { title: 'Product Trends', sub: 'Portuguese', vimeo: '1252711628' },
-        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', vimeo: '1252711622' },
-        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', vimeo: '1252711625' }
+        { title: 'Product Finds', sub: 'Portuguese', src: '../videos/in-store-1.mp4', poster: '../videos/in-store-1.jpg' },
+        { title: 'Product Trends', sub: 'Portuguese', src: '../videos/in-store-2.mp4', poster: '../videos/in-store-2.jpg' },
+        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-3.mp4', poster: '../videos/in-store-3.jpg' },
+        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-4.mp4', poster: '../videos/in-store-4.jpg' }
       ] },
     { id: 'fashion', name: 'Fashion', desc: 'Real outfits and fit checks that make your pieces easy to imagine wearing.',
       videos: [
-        { title: 'In-Store · Mango', sub: 'Portuguese', vimeo: '1252711576' },
-        { title: 'Trend', sub: 'Portuguese', vimeo: '1252959723' },
-        { title: 'Lace Top Look', sub: 'Portuguese', vimeo: '1252711582' },
-        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', vimeo: '1252959722' }
+        { title: 'In-Store · Mango', sub: 'Portuguese', src: '../videos/fashion-1.mp4', poster: '../videos/fashion-1.jpg' },
+        { title: 'Trend', sub: 'Portuguese', src: '../videos/fashion-2.mp4', poster: '../videos/fashion-2.jpg' },
+        { title: 'Lace Top Look', sub: 'Portuguese', src: '../videos/fashion-3.mp4', poster: '../videos/fashion-3.jpg' },
+        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', src: '../videos/fashion-4.mp4', poster: '../videos/fashion-4.jpg' }
       ] },
     { id: 'home-goods', name: 'Home Goods', desc: 'Products shown in real homes, so your brand feels practical and easy to buy.',
       videos: [
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711473' },
-        { title: 'Product Demo', sub: 'Portuguese', vimeo: '1252711476' },
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711477' },
-        { title: 'Product Demo', sub: 'English', vimeo: '1252711501' },
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711514' }
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-1.mp4', poster: '../videos/home-goods-1.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/home-goods-2.mp4', poster: '../videos/home-goods-2.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-3.mp4', poster: '../videos/home-goods-3.jpg' },
+        { title: 'Product Demo', sub: 'English', src: '../videos/home-goods-4.mp4', poster: '../videos/home-goods-4.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-5.mp4', poster: '../videos/home-goods-5.jpg' }
       ] },
     { id: 'health-wellness', name: 'Health & Wellness', desc: 'Credible, relatable content that explains your wellness product clearly.',
       videos: [
-        { title: 'Product-Solution', sub: 'Portuguese', vimeo: '1252711120' },
-        { title: 'Product-Solution', sub: 'English', brand: 'alva', vimeo: '1252711178' },
-        { title: 'Talking Head', sub: 'English', vimeo: '1252711176' },
-        { title: 'Organic Video', sub: 'English', brand: 'goodwoman', vimeo: '1252711474' },
-        { title: 'Product Review', sub: 'English', vimeo: '1252711103' }
+        { title: 'Product-Solution', sub: 'Portuguese', src: '../videos/health-wellness-1.mp4', poster: '../videos/health-wellness-1.jpg' },
+        { title: 'Product-Solution', sub: 'English', brand: 'alva', src: '../videos/health-wellness-2.mp4', poster: '../videos/health-wellness-2.jpg' },
+        { title: 'Talking Head', sub: 'English', src: '../videos/health-wellness-3.mp4', poster: '../videos/health-wellness-3.jpg' },
+        { title: 'Organic Video', sub: 'English', brand: 'goodwoman', src: '../videos/health-wellness-4.mp4', poster: '../videos/health-wellness-4.jpg' },
+        { title: 'Product Review', sub: 'English', src: '../videos/health-wellness-5.mp4', poster: '../videos/health-wellness-5.jpg' }
       ] },
     { id: 'food-drinks', name: 'Food & Drinks', desc: 'Mouth-watering recipes and tastings that make people crave what you sell.',
       videos: [
-        { title: 'Experience', sub: 'Portuguese', vimeo: '1252711013' },
-        { title: 'Recipe', sub: 'Portuguese', vimeo: '1252711010' },
-        { title: 'Product Demo', sub: 'English', vimeo: '1252711012' },
-        { title: 'Recipe', sub: 'Portuguese', brand: 'nespresso', vimeo: '1252711102' },
-        { title: 'Interview', sub: 'Portuguese', vimeo: '1252711105' }
+        { title: 'Experience', sub: 'Portuguese', src: '../videos/food-drinks-1.mp4', poster: '../videos/food-drinks-1.jpg' },
+        { title: 'Recipe', sub: 'Portuguese', src: '../videos/food-drinks-2.mp4', poster: '../videos/food-drinks-2.jpg' },
+        { title: 'Product Demo', sub: 'English', src: '../videos/food-drinks-3.mp4', poster: '../videos/food-drinks-3.jpg' },
+        { title: 'Recipe', sub: 'Portuguese', brand: 'nespresso', src: '../videos/food-drinks-4.mp4', poster: '../videos/food-drinks-4.jpg' },
+        { title: 'Interview', sub: 'Portuguese', src: '../videos/food-drinks-5.mp4', poster: '../videos/food-drinks-5.jpg' }
       ] },
     { id: 'events', name: 'Events', desc: 'Event and launch coverage that makes people wish they had been there.',
       videos: [
-        { title: 'PR Invitation', sub: 'Portuguese', vimeo: '1252710647' },
-        { title: 'Event', sub: 'Portuguese', vimeo: '1252961814' },
-        { title: 'PR Invitation', sub: 'Portuguese', vimeo: '1252710646' },
-        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', vimeo: '1252710645' },
-        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', vimeo: '1252711011' }
+        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-1.mp4', poster: '../videos/events-1.jpg' },
+        { title: 'Event', sub: 'Portuguese', src: '../videos/events-2.mp4', poster: '../videos/events-2.jpg' },
+        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-3.mp4', poster: '../videos/events-3.jpg' },
+        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: '../videos/events-4.mp4', poster: '../videos/events-4.jpg' },
+        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: '../videos/events-5.mp4', poster: '../videos/events-5.jpg' }
       ] },
     { id: 'travel', name: 'Travel', desc: 'Your stay in real footage, so guests can picture themselves booking it.', videos: [
         { title: 'Stay 1', sub: '', vimeo: '1252962432' },
@@ -868,15 +871,15 @@
 
   // Category cards: quick links that scroll to each category
   CATEGORIES.forEach((c, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.setAttribute('role', 'tab');
-    b.dataset.id = c.id;
-    const count = c.photos ? c.photos.length : c.videos.length;
-    b.textContent = c.name;
-    if (count) { const sm = document.createElement('small'); sm.textContent = count; b.appendChild(sm); }
-    catsEl.appendChild(b);
+    const a = document.createElement('a');
+    a.className = 'cat reveal';
+    a.href = '#category-' + c.id;
+    a.dataset.id = c.id;
+    a.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span>
+      <div><h3></h3><p></p></div>`;
+    a.querySelector('h3').textContent = c.name;
+    a.querySelector('p').textContent = c.desc;
+    catsEl.appendChild(a);
   });
 
   // Only one video plays at a time, with sound, and only after a click
@@ -986,7 +989,7 @@
         </div>
         <div class="caption"></div><div class="sub"></div>` : `
         <div class="vid-frame">
-          <video src="${v.src}#t=0.1" poster="${v.poster || ''}" preload="metadata" playsinline muted></video>
+          <video src="${v.src}" poster="${v.poster || ''}" preload="none" playsinline></video>
           <div class="play"><span>▶</span></div>
         </div>
         <div class="caption"></div><div class="sub"></div>`;
@@ -1125,7 +1128,7 @@
 
   // ===== v2 =====
   // Category tabs: one gallery at a time
-  const chipEls = [...catsEl.querySelectorAll('.chip')];
+  const chipEls = [...catsEl.querySelectorAll('.cat')];
   const galleryEls = [...galleriesEl.querySelectorAll('.gallery')];
   function pauseAllVimeo() {
     vimeoStates.forEach(st => { if (st.playing) vimeoPost(st.frame, 'pause'); st.playing = false; st.wrap.classList.remove('is-playing'); });
@@ -1134,14 +1137,14 @@
   }
   function showCategory(id, scroll) {
     pauseAllVimeo();
-    chipEls.forEach(ch => { const on = ch.dataset.id === id; ch.classList.toggle('on', on); ch.setAttribute('aria-selected', on); if (on) ch.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+    chipEls.forEach(ch => { const on = ch.dataset.id === id; ch.classList.toggle('on', on); ch.setAttribute('aria-current', on ? 'true' : 'false'); });
     galleryEls.forEach(g => g.classList.toggle('active', g.id === 'category-' + id));
     if (scroll) {
-      const top = galleriesEl.getBoundingClientRect().top + scrollY - 140;
+      const top = galleriesEl.getBoundingClientRect().top + scrollY - 70;
       if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
     }
   }
-  chipEls.forEach(ch => ch.addEventListener('click', () => showCategory(ch.dataset.id, true)));
+  chipEls.forEach(ch => ch.addEventListener('click', e => { e.preventDefault(); showCategory(ch.dataset.id, true); }));
   galleryEls.forEach((g, k) => {
     const id = n => CATEGORIES[(n + CATEGORIES.length) % CATEGORIES.length].id;
     g.querySelector('.g-prev').addEventListener('click', () => showCategory(id(k - 1), true));
