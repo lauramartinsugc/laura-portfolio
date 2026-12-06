@@ -433,10 +433,112 @@
   .vimeo-play { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .vimeo-play span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--plum); font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); transition: opacity .3s; }
   .vimeo-frame.is-playing .vimeo-play span { opacity: 0; }
+
+  /* ===== v2: dynamic layer ===== */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+    background: linear-gradient(90deg, var(--pink), var(--plum)); transition: width .1s linear; }
+  .nav-links a.active { color: var(--plum); }
+  .nav-links a.active::after { width: 100%; }
+
+  .rotator { display: inline-block; color: var(--plum); font-weight: 800; position: relative; }
+  .rotator.out { animation: wordOut .35s forwards; }
+  .rotator.in { animation: wordIn .45s forwards; }
+  @keyframes wordOut { to { opacity: 0; transform: translateY(-12px); filter: blur(4px); } }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .hero-photo img { will-change: transform; }
+
+  /* Category chips replace the long list of category cards */
+  .cat.on { background: var(--plum); box-shadow: 0 24px 40px -20px rgba(79,63,80,.6); }
+  .cat.on h3, .cat.on p { color: #fff; }
+  .cat.on .n { color: var(--mint); }
+  .cat.on::after { content: '↓'; color: #fff; }
+  .vid video[poster] { background: #2a2030; }
+  .chips-bar { position: sticky; top: 62px; z-index: 40; padding: 14px 0; margin-top: 34px;
+    background: rgba(250,248,244,.94); backdrop-filter: blur(12px); }
+  .chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 2px solid var(--plum); background: transparent; color: var(--plum);
+    border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: background .25s, color .25s, transform .25s; white-space: nowrap; }
+  .chip small { opacity: .6; font-weight: 600; margin-left: 6px; }
+  .chip:hover { transform: translateY(-2px); }
+  .chip.on { background: var(--plum); color: #fff; }
+  .chip.on small { opacity: .85; }
+  #galleries .gallery { display: none; }
+  #galleries .gallery.active { display: block; }
+  #galleries .gallery .back { display: none; }
+  #galleries .gallery.active .vids > * { animation: cardIn .55s both; }
+  #galleries .gallery.active .vids > *:nth-child(2) { animation-delay: .07s; }
+  #galleries .gallery.active .vids > *:nth-child(3) { animation-delay: .14s; }
+  #galleries .gallery.active .vids > *:nth-child(4) { animation-delay: .21s; }
+  #galleries .gallery.active .vids > *:nth-child(5) { animation-delay: .28s; }
+  #galleries .gallery.active .vids > *:nth-child(n+6) { animation-delay: .35s; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+  .gallery-nav { display: flex; gap: 10px; }
+  .gallery-nav button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5);
+    background: transparent; color: #fff; font-size: 18px; cursor: pointer; transition: background .25s, border-color .25s; }
+  .gallery-nav button:hover { background: rgba(255,255,255,.15); border-color: #fff; }
+
+  /* Photo lightbox */
+  .photo-gallery img { cursor: zoom-in; }
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(30,22,32,.92); display: none;
+    align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; animation: fadeIn .25s; }
+  .lightbox img { max-width: 90vw; max-height: 86vh; border-radius: 16px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .lightbox button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 52px; height: 52px;
+    border-radius: 50%; font-size: 22px; cursor: pointer; }
+  .lightbox .lb-close { top: 22px; right: 22px; }
+  .lightbox .lb-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+  .lightbox .lb-next { right: 22px; top: 50%; transform: translateY(-50%); }
+  @keyframes fadeIn { from { opacity: 0; } }
+
+  /* Results: case study video */
+  .case-vids.single { grid-template-columns: minmax(0, 220px); }
+
+  /* Testimonials dots */
+  .testi-dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+  .testi-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: var(--plum); opacity: .25; cursor: pointer; padding: 0; transition: opacity .25s, width .25s; }
+  .testi-dots button.on { opacity: 1; width: 26px; border-radius: 999px; }
+
+  /* Contact form (sends to Gmail) */
+  .brief { max-width: 640px; margin: 46px auto 0; text-align: left; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25); border-radius: 24px; padding: 30px; backdrop-filter: blur(6px); }
+  .brief h3 { font-size: 20px; margin-bottom: 18px; text-align: center; }
+  .brief .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .brief label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+  .brief input, .brief select, .brief textarea { width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.92); color: var(--ink); font: inherit; font-size: 15px; }
+  .brief textarea { min-height: 110px; resize: vertical; }
+  .brief .btn { width: 100%; margin-top: 6px; }
+  .brief .hp { position: absolute; left: -9999px; }
+  .brief-msg { text-align: center; font-weight: 700; margin-top: 14px; min-height: 1.4em; }
+  .or { margin: 34px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+
+  /* Floating buttons */
+  .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 45; width: 50px; height: 50px; border-radius: 50%; border: 0;
+    background: var(--plum); color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 12px 28px -10px rgba(79,63,80,.6);
+    opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-cta { display: none; }
+  @media (max-width: 700px) {
+    .chips-bar { top: 56px; }
+    .brief { padding: 22px; }
+    .brief .row { grid-template-columns: 1fr; gap: 0; }
+    .mobile-cta { display: block; position: fixed; left: 16px; right: 84px; bottom: 18px; z-index: 45; text-align: center;
+      opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
+    .mobile-cta.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top { right: 16px; bottom: 18px; }
+    .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 24px; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rotator.in, .rotator.out, #galleries .gallery.active .vids > * { animation: none; }
+  }
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <nav id="nav">
   <div class="wrap">
     <a href="#top" class="logo">Laura Martins</a>
@@ -456,7 +558,7 @@
       <h1>Laura<br>Martins</h1>
       <p class="role">Content Creator · UGC Expert · Social Media Manager</p>
       <p class="lang">Lisbon, Portugal · Portuguese & English</p>
-      <p class="intro">Over 120 brands trust me for authentic content that sells.</p>
+      <p class="intro">Over 120 brands trust me for authentic content that <span class="rotator" id="rotator">sells</span>.</p>
       <a href="https://pillar.io/lauracontentclub/checkout/c85d7000-6fc2-11ef-a2a5-3324e96d1c68" target="_blank" rel="noopener" class="btn hero-cta">Schedule a call</a>
       <div class="hero-contact">
         <a href="mailto:lauramartinsugc@gmail.com" class="hero-mail">lauramartinsugc@gmail.com</a>
@@ -510,6 +612,14 @@
         <h3>Case study · Cepsa</h3>
         <div class="big">401K</div>
         <div class="sub">reach in 13 days</div>
+        <div class="case-vids single">
+          <div class="vid">
+            <div class="vid-frame">
+              <video src="videos/cepsa-1.mp4" poster="videos/cepsa-1.jpg" preload="none" playsinline></video>
+              <div class="play"><span>▶</span></div>
+            </div>
+          </div>
+        </div>
         </div>
             <div class="certs">
         <div class="cert reveal"><div class="cert-badge"><img src="data:image/webp;base64,UklGRvobAABXRUJQVlA4WAoAAAAQAAAAnwAAnwAAQUxQSNkHAAABCcZtJCnSTNceX/4BL9M/ov8TYJUkIylnGambJVRjwFNnuLdJltm23P8G3/dDjaQfKFOGEmUOIKMcWC3DcdtGklRS/lnXOTO7/4iYgMhkVXrplag51FiaYiVewnte6z8EYku5oHZZsejJBZlNJMlW5v2fDyIU4N8DIS6IHyfg1RBHTMAEUNa27ZAkPe8XUTa6rLYLbdu2bW3n5ObY/v//FpWMjIp1REwAbdm2VatVXxJ+Pu7u7u6eIHHDieLuHOycNcf1Szh7r+eImABia5OITu28t6fXAFteXa7yzy4gGeUsU0oA/bNLK8vzMxPDA33dArS6XJmbHB3o+9U3VAHwXqayMfMI9O5eP3p490wXrU7D31s/fOxZBIIzKw9lHkEHz146utMAPDkIoRoCCZx3APr5/sXLtgTBmZWBTAF6T96+tpYD0TEhWitkuACk1sd3WxYhyspOWUpw8vH9A0B0mWi/TC4APbeuNAufqcyUBZh+/OacIGBGcWWKQMvZK4MpZFZWygKsfnoxD0Emii5ThNFLRyGYlZGyAGf++9VHSmZ0ppn3rF7b+wxiKhtlEc78e9VHkInOlSnC9W3PIFOpyJ1D357lBGV0ulnEzm3+gFt5yCLbXj3uIlhGGZpFFvbNEqWSsATXHo8SZJSlWeTRLYhWBlJiz4MDJGWUaXLsenAYl7bzDufPQTJKVgnOXgRPNguJ+QsLRInSlUW2XdjBku0kwYEj4EYpy2HjEKDOAVZ3kCRKWkosr4qOlTOyr59klLgluvZNktQZickVQJS6gOUpkjpAzsQ0iNIXTE/SmWOjJLEFKjIy1hEDAzhbo5y+wQ7o7sK1RWzu7ipehh8rWDb4VteRo7KC8Oo8aF3IM7NIKS9N47UeHBPTuFJiZgK/HpgYwamUHKNj4O0KzP/AU84K/Jqg3d7oBJUUgk5IbVHg9kKAtlhpJeg3yNHxgPyvVpx+A6PvUAQzeT70snbmeUHygbp5nuNtjeRp/EmAvBh+gdfaGL+e4fwcTZ2sjUVuEAz6Ctwg2FqIJx8QP9Dovo9Tc+bnLhGyQJ4rYy4157kw4hJZaH7mLKE5vl/EKQ8Q11pRM5HDC8HIxBSrB8ma0efziGwUl5qDGovauRhTPlis7SJrjIVjiIw0zhHUSFCaiiknUlw8TNYIvCMzxUeS6lkcehNqeZHiy6lkDXB3b1ReyC08QnUUeEMiMxOvCKpl7LuK5YZx4ShZLXG/P5KdIXuM11DgEZ4fcC+PtslYPYHlR8bacWqI63msIArcZrMCN3Gy9DpBIBaOY1XEWN+LgXFiNKmSxN4zCJwLVBOc8ziKnEJUUnEijxIL+6uKsXsnZhwc9oqi1L2KYJ1YUUhsgLNGhV0lRfahqiL2dCXGl6rM/DTMTVSZ/gVYJFWXyDIskKiszuKmSrsAM9VmGiarjJiEUVRdYASGqLBisCvvqzLQ2513oyrTs6nS5oaqDThyV8qd6kreVFN1BeXM8qotkbFiaZX5nIFKjSmUL2IaJsjaCRjOmxEYwOXMAPTj88XRBwPmlCsK9MLwGPnC3CDM/cqZ/jECHTnTJe/4TMZ+xsMnovJEno9gdE6QLZVWJMbbsEyhqxdTpJlMFa8JAl4QlCPyPMOB8W7EZcrcawRyky1Yjhhv+zBQ4B4uRxz3iALE44Vg+WGh9hABGN8byRHefMb+pshVvLLDcZWovyHuTnrLDQuVG4h/NNd/B2UHD3uwf1LgNFF5ocgZov4J4/FbUl4kOu9g/FusncArJ+Q4VQn/AWjs9SknbMP4/zQepk7glBFwGgsNeQ6PBsuH1DB/DosN4XsPg7IBTqFA44EDwyHlQmqYPkXWjPnePQTlgTyHcIFmHfu6XMqDtKHvGqG5FCY2Ei0HrIEt+CrNZ9FeEszPAs97k9FKceocFVCcvIBoqQXu9nthZym/R7DWYIxcY0nclLgyjdH6Y6uQF/tP4WqZBc5PyMyEnSeK1hs9FyyJlwInhjHaezghJFaCPbtpsxL75tjCpw8Q1R6U2NuFtibBPtxot8EOtmbBjhxRxKE5XEKJ2TEKKRidxHXkjI+CigDO0CAhkYHBEZyCyhnogazT1U9SUcDJAAQRkXfhFN6VhqAmip9WcCoJx2oVVDgq87hSkGe+Ak7hHXMToOITTM7i6EA5ZgcBFZuAwWk89emY/7GKU5HJoZ8zONXJ37sGCVZcFhjqNOpYQFc7YMUkoKsDUP0A4sfrRaIVkQWqr7/hRZ17qo2fACsak6Pt5SLeqHcB7x/NE01FIossP3wDiAK0yPzt5xCSikLJQ+OtKYJRjAa8Od+K80lFIHOe7nPN4IzCTBFunerD+6R6UyIwfPpGIhpFKgVmTh8dxIdk9aTkA6NHT4wTZBRswjN4cM83XLSk+pApQu/+A714jAKWeWLs6aezkJJJRTPzHl6fuDiO90mUs4wIl17fn4WUZCqMTN7D2J0zTxIBEwWeKcDUzScXx4CASW2TjAjMvbh6bwiiTBS8WUqwcOnWuWWA6MhQS4QMFwAGmu497QUXzChDmaLD0Ma5M2sL1IwOCBACBDjv+Pvwl6bGjzNAlInSlCklYHjP6trBHTN9tHZl5EfHl8/dM4D3MlG2ZkQH6JmeW5ifnRwfHujuzqmtVitzUxPDgwNDY0sALmAS5SxJRKfB3LAa/9EFMIm6BgBWUDgg+hMAAFBTAJ0BKqAAoAA+MRSJQyIhIRSqNqQgAwS1A3v1gAf8rc/t3YRZ667/Tv2a9p+uP1D78/0n9mOnoNz2Cfuftu+bX+y9Qn6b9gD9OP9h/cP7x+s3xVepbzAfz/+//tH7tH/A9SP9j/z34gfIB/Ov6p/8v3/+K7/Q+wf+4fsCfsr6ZH7Y/BR+3P7ffAZ/Ov7l//P9v7gHoAf//1APV36gfw/8Lf038qP7t/T/2I/bL19/EPmP7P+Pv5JdJvp7/HeRj66fev6l+xf9V/bz2hvA/u5fAF+L/yX+7/039hf6/+6Xta/o3bM67/of8N+UfwBernyz++/3T9rP7x+4nse+IHuV9af8Z+VX0AfyH+ef4v8rv7H///en8Bv65/mP8v7gX8s/p3+W/v37mf6D6UP47/if5D/Ffst7Wfyr++f8H/D/5T/w/4r7Bv5F/RP9J/cv3S/yH///833k+zH9uPZ3/bRwgi+wyQ7ncaWnsY33XSIh8AJ3t9eKyxWb7hJhB5eRxJaVRL6IBH2zVQWRsKfIqWqQEYJrAzUHFJbU/uJwD16hCJiIW4zdueY9FkVefRiUXgBYbKvZb4uTpbIMvtvk9Z+wkbn4g2GkexICbeIZ+Ja3uehChD7wZf5vaRFZdToxNEErzK/wpRFc7DQrtntgLvwnNNnt+lAP2IKn1TL3dLxlvBLgg6P5vFoflomul8L5mINsC2KnvIs/pKiH5szK0+h930YfnK8vrGrT5nhfwAEHjJ3/BSXMhQI1+YFLJ5Jaer4WYJQLXsazUgycLbzA1n8uO4mUh3UybTukg6O4o1XpYK48UbMoM/ImysQpOGpTE0Ho7Gg7mRbsV+JG/Bp/qJKW+XF/IT2QksikmXf3pMFjZTimcIXAjiTBuIgdUG+92Wn6AAD+/2AfTmkg4vpBxrW8YusOkcsrREftw/vnymkJGX8Zq9iSx5DwH+aBnhC76vMQ4FNDYyZyur+FkCwr1IPH6/fFFiYtpPpF016G+0FWpClxksyEp+Y6lSiXU5g7qtQWT60sHv10xNaAihNbOx1c9qzA792Q71QtY33UHbdAPZRXg1AUHsitIdqd+gEJDRkHoAvvHo/EJgFw9xdn9yynKyOfPCnLZLO4t9ldHYxFXS5/OQ2D0/QJM/gYBqe5R4iVede39ayOk5Jtcj35E+3xiW/Cb8Nt8ljGpQ20TgQ/60JQaheLlQIzeiPla/xUR9AA90Y7LKUieuPFpIAt+2tLfp0zJTZkSIOKde5JNoayksC9hRwO3OKeti6BjsBYhA3L58UA62zkHoCyM+g0rVdwt56zUHHZG8y3OmGJkjuJ3vxB4Ogn3CvK7e2L2jc6htMFuFcfM+xyW1PuFPdMrNE+tyzk3joMS5R4X1+JYMBtIxpeMvWU17j6qVbrmlPzTfPizHiLVcGPgWQIG/srcwioITz0mRzgytdw8y5fpKAoray+UnyFahH7IX8J1MXoNrOeoWtOPiYdcMyxq1/m1b1QuriBoaUI3wnW17f2+Pw/rTwG54layEU3fFF+ApDBlGhwNWWr19tqYJToOucRvf6dWNerHTMx71h2L5wkqliPqTScKyAR+JOnl5JODOUXE/KtIGTZm+oD+lkTTxs08RDWNTZyEQ1jU2Xaq723HBjNrxS6TT83euQwc+9DTjJN153C5kCDUuvKqS5ZRbo6X9MKyLc3F5HM8BYVpgAAAv5USbOhN8cWo/tjYr3dBZMoxiQoC4mgxnuEsZei7pXjd2pZMQ7PwpJzqmdYSD1gkAAv42EBM8SpqEo0Sa60dSUA5YLd/+HoK4cyQSuN+Q7w2TQDNfvUa64vNrhGi18b7uwadDyBg0ZMRAp8buxUAc1fx4+lswPVu0T6ZfklSJAKB8CIjEDxIm+mtXrVwcEJ1k0xFhzcRfRnqRcK7BWe2L80QpYTHSqf9mn2l/J+cEWZSNXy0evkd6Ag1RL1ceZncQFbC0RankG2xaR+L4UKGZXnl6xIoY45+a8qu2KHoHHhX0wYIUGtqsewubc/NIMm9t/YctiiqaW/kZXrWj0d+iloR+AuES92jVD0Ostzl8zD2dI3rTedVTpAKRiOPAGjfkgIVnlkBYuSXFhLfWhZIYcSvnrUPue4ngZvhhwo+Fy0OVgo1rFVeLZOq1DST0OL+Dru1mefFNoZpvwktz7mWN42VTvDo/TaYgnV3EDrIrt1EOliYClSYqlkoRRjtj/StRT3FyIO/67eEc/2Csd1733GrnElyoCwzvgSdBoDPqSGJ+ND56k1aP+rDHUhqsV96mEGpZmZrgfHnXzbZ/aJl/+qCY7xpJwL4XIuvDvraqjzDsXgF8svvF93DPAZiftn1ZiA1d0zhjSP8vWfD1ihpEuStZIY4zv78l4LKM/mIkB/K7pBH/0LVtJ+Z/wLb+0cEnKWIQ36RLP34tunmsyPe0Kprm6HiILs6VgPhfU7LJrn+KwOkBrdZ45h9yreSh08jYqkP4PY5Rk3OqeMuwyauhQwVgeMQf79nLGRwT4SKQF6fXCjh3q6XIgO2N2Pw+QwWDfjsFzPtcZ4VGJ9Jp9cNY0/rWBdwh1MU0VL9wOYUodLImtbCZ3Vj+NISHS13+sWjH9l0aoZgltXjbS9qGfAF3Gs4sXGGIeF2fb40Iqq4VA8DvUQMT3JvZ+Vm4HBY4bxzvU/HjYvDDiQJEoW7i8+f29YAlP0t6JDn3ul/O8VvdEKzzTfyFslmctS/7pjNfsUJk+XbU6y4j0l9PAztErX4nd6P5SLcrcokCd+wtrOpjqvznJNa+1A++g0LaBlyjpUMRVoRetChjLHR2XS9+Ls9/RMNrnL6rbh6TAhTPsngefqRY/1at7PItG7ImiVH/wwFDtPOwsjoajuR3EIK7Xfewb+KG7f//6nN33xbGPDHgSTYU71tuTi27Qt+q72j/TKF9DA8SKgQ9nU/ZO6zsq0jHVE9rOCTM9UZBpKrCThs2NZrFHB2k2cAs0Loo9z85Q73p3lS5p5FMDB3DFAF7kvPdq1iM7y3nwfMV8Fyy67nIk7zplxV14Mq5cVDRXFGidM5E9TIRAi/QGgt2ZcP1pL+yfVZvWeFEkXQk4WUJxAQb8iPV88+d6DIl/8tlFVTwUP8e51vPTlNpfv72fu4WL1338zorDP5078SGYYbQZ34xhqrAz2MWuZ/Twnhk+lpPETbzBLbYRHDfs0DbrEhjX5uNuW4xRb59e6bKGPYrG5cTCy8uQjKoexFRbXs0zWWHdsWrHTLWuvxLiEor8IvdHJouX38l0x3La7CG4+4iUHmZQztwp73H9LSApSKFBVhwurndpeC3ngmso1Q8W/U/trGS4JiyAC1Vb0RzoCg+71h4dP9OPutvaX4JOjDhW2ojvPl4Ay1D+W+xw54HtH4xd9Ag7DQU+agkX9hy4xfqXOfoSmowhPavQibqEDfOffD1whyT/Dv3QJbA6S+CLsawQtB2WSNN57Zkn6NY555CvOO+yS+1E8w/TsTOLo1a5WXJ7BNfqxmvurP+SPm9YtlD7vCC51Om2NeJGOBBVOycHFmUVI3rkJpR/HMoe6J6HXberTxKRDeDE+fFD93+XwIjmwVjBhiA0Amg8WvTTluiSVDbmSNaaByVMCUBql7K5s6SfeyM9HUfpXUWhtKogr3QWeDsTQufkCX9f2sCX6JH+ndbWqAAAHkGD+zfkXSYvaf1BvQDRqOncpg/xZiqdfom3AQb+IKCRTVx6NrQx3h867mk2WSrM3JZ11+5HDxSRZlduhrnANdGvuq3Kf6hop+13hwyn66wcAVl+fOfvT/O7sQeM9eEK7/C2nBT3SeXw8r6PhHYifvLrqr0R/lt74uwMP//jfiKV1HelqIX9O6yS9bcXMhWny/JlpuhuSiFongsxiXOQZJ9q8pAtp9RyoZA5RTSVvyd9MunWved4cRkeWS7k1+IXQATyZ43t/JCqt/O3gdKBV5MYTpVcl00lCiIJ6+ch+B5dCTjPlY1F47DKuY5N8cOZh1ehhK7CoRHbR8RlOhyps6BrWh0B6gesMVJ+WJhvhYgB7XzLxQ104d/jRIubOvNXVsNmzjzTmNX4TPmrUSr4mRwa+TOAY1rbUirWHeaBnPt5+ImyJlhhyWYbNxlERrpUVrKGm8nviIyMxCcJyHIry+XflPQx5ZBzrGLd/kYuK/dakRbURA7BdVGet1VFtJI3GBPfuMJptd1aEIcAMlIHi+twH/OY/A42vEBLis0WuRyzVl5KV1UAcwu85LMOit+8gm9drpfF2D1B2Yf/NMcz9MbyqmQ1JNDlTHUO09Ja3x8+3wTUHEDlAgA3REM8FCgOyesIkwJTxMtBdB/LOlE4q/bUX7nmz9/JId8NqxbEYB+bjyqwiXBQWmCorcDw0BnBw/0gpa45DHJuG8NMIbIPjpX5RGWArTMV7kEMPWuVV/j9PU8xwB55lp6AxCUTux+IpIdZ6VlAdHWt0NFnhlnJU78MWY/uucntkjf0pMoX+7z3SJXBNNif/rCSA2vjc9tfGEZQ8xT3mhLeZBCzh99pgxxBV2C1TPo1k5AH6+Ql01bO97KN0Ju3Q1Xbij9LtoJ7uUBt8Npf0fDXIVvDwwN6+NRfFmWGBXiAGdViQO+IMZ5VPm1z7OjkQu5CGGT6Anfz2IWlVYoZUIfZTALHE7IG1DsHXPyS9c37qcBlt5MEirxoYfSJVXWQLa7g7lqxAgwjD+oXhC4aSCyHs5NTWRhRrjtEra41hCLaOuIJbsxaF7b+4eGu9NzPeH4peAzuffouZgQvSEpcuh4WhYo49hD44BqFyqyhCp7JADY4MlV+qu6s/qFITFFETNFNE2Hn310t7SJg739A5iLxcQAjcQQIL4c4S2ubAVsk5qFKjcF53UM704bq/SUa8DCNgXljRHJ9Z3W2vn6+Sa+KIwUGM0E3VYqCkUXERSCtOxr0dQjeOgJnQGIw2M3lcWktzdhQNq8x+rHC++P5qdUbypphjPVWVFsNO7bd7mu0qFzrJEbgPoYfmmdLRk0kL4y9hJcULmLs3+uoGkMhwPLmR88/6K8/akO3748GsF/5vQLxRmaP7bIby2QsqxBouqnfpW+r/oOeG4GVIGNyTdfGVp/zgh8q7r5vRatEKlKpds0DchChsH9TcHBYKxc651+IoT0NtHRM/sOkWtVfJ0AR5LPnS2F0IHPpDYO2O5tLB0TlMa18Ctb8g5t/U9NQPuwWRnCETZik5GkL0Zv+bHDoDaWUCa2MSfihxXAqiuN/lRh1OKOm4XT3c1ljNzOUG03Pn+phLYl4D+eZq+wM33Cx7yPepPmi81zR6VRoQIvJ36d4vVrBLBwlzOSq1F0PrC2A/0PNx/JfcohaPAkEzeMAf/bNfJs7nTaoIOQ/kovfWhOV5gGDSHXo8UG6C0o7+lrT/hrZdQmjStDjljXwGiX+ykNILXziNfyqPpXKqwWni22gXyIZXYRsnJNwzhxWW6mU6fjCZxbmxQNjhHs0Ygh09wjrhZtvKs/6x+GNfeVnL2x7HJWgkEnGtOZmbI66I6TF7c3zpDSkFbL7hftxffnv6gqMLyXFHG2omdjr6lko8zAeuHTRmIBAqay/VCkfsPBaFWfycmtu8DmkyWkkvfXDkjbngqFutb3LYLt1bZco3U5odQ6w2Coc3wwrLKlcvJSrsp99wUBu6noJS8GXbbzHXU4MuF7Bii7K/p4F1nD8Dqg5WEunb2rIQiWSQEe4UgZ3PUkeyF/W7irDPjp/98jw5/nnDSFAy/fz7LwXaGKX8e92FH1dVd+FPaDBCf/qaqBk7DgVFHbuHyy3+0YTx+JTPfjdDIHP9nGGeVBp5VEg4cxBZak6RAu8spCUdXW8vBxqQ0ORLxxylLh5SZoV1lz7dQulGxgSF39MjBiOUvV8XgrfgBZSzLriSo/KokACC2R16icPR7muuvRqX/eaPuaVZ7P+dx98JegM9D8S6p1RqTDs9HV6PCK1fXFkNPFN7cQuYfDkoPaqh/h5hIfZD638KL/hubP2uIylrs4reTlBQ/36SxZLp/Ov200EUGX6Tmqlr14aZmPXBLdl9fW+niuycTodHTz2QdtTmuMkr9IaDMnQYKGLaf14G1t7QFogXgt9B3ZOugPiRc2rMz5j1WL8D6b735nUcLpZyLwaNLznO4UCmLq7YU8lsljQJX6oBw2tt+Q8jdCkkjrkJFSBoBUJw25CWY/inpZzAvNvvr+RerDGsBOw0tbTA5Oa1KlHwPEAaDaHVIT4q0WTDNu2tcE9Aqvx9K3Mu/rY/8eofIoIqZjrEzJAkTjP2jN+KLbNK9HMMq8xMHTrplJTtTkDfwYjtOoBf9JiNTN/z2yVLpz1G/zx5kcfKE6wZJmE3L813uVZ7mWwXcQOWhrtKZYhVvb+vYeEVR9Lk3rJqsBW47lp0u7r7bC/qMJ45QbJrq0X6RhDuHJUgaDgt2xgS3KLyaukLjxxiXcEo49ZzRe9M7O0yJrfIuv1HDsLRUa/KAT/gZUJNQBCamHu66cqip7/mWbjxLoPeodgvAqzY2BechQDpfPqPDi0m+oWBBZY2xsFT6uc0diFKsky/5f3KS+5GAmEMkA8Sk0H8aAAonFCjOwO0sy0YzFUyMZAOhqBgLx2rZpT8wbhdcDaQaGaPZnk5pk7Y+eDaK9+3dC50rG07KBympwfuK4YSzcotptIUhdpYPw52H2oDakI1etjJeL49AAjpyF6PnSNqFDt00WZDe/jvfhZf+vEUOL+gnXKYBejH28wPKvnJR34QByEb1iD1kvZjuAaWFzkA4RdBLKeaujsuqovyD7eIdTjnifF+ndNPstGEk6sEswDgvpibeq+YAAAA" alt="Meta Certified Digital Marketing Associate badge"></div><div><h4>Meta · Certified Digital Marketing Associate</h4><p>Official certification in digital marketing.</p></div></div>
@@ -543,6 +653,7 @@
         </div>
       </div>
     </div>
+    <div class="testi-dots" id="dots"></div>
     <div class="testi-controls">
       <button id="prev" aria-label="Previous">←</button>
       <button id="next" aria-label="Next">→</button>
@@ -637,96 +748,122 @@
     <h2 class="reveal">Let's create something together.</h2>
     <p class="lead reveal"><span class="lead-line">I'm currently taking bookings for 2027.</span><span class="lead-line">Get in touch today and I can block some time for your project.</span></p>
     <a href="https://pillar.io/lauracontentclub/checkout/c85d7000-6fc2-11ef-a2a5-3324e96d1c68" target="_blank" rel="noopener" class="btn reveal">Schedule a call →</a>
+    <p class="or reveal">or send me your brief</p>
+    <form class="brief reveal" id="brief">
+      <h3>Tell me about your project</h3>
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Brand<input name="brand" autocomplete="organization"></label>
+        <label>Category<select name="category" id="brief-cat"><option value="">Choose one</option></select></label>
+      </div>
+      <label>What do you need?<textarea name="message" required placeholder="Number of videos, deadline, platforms, budget…"></textarea></label>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <button class="btn" type="submit">Send brief →</button>
+      <p class="brief-msg" id="brief-msg" role="status"></p>
+    </form>
     <p class="meta">lauramartinsugc@gmail.com · Response within 12–24 h</p>
   </div>
 </section>
 
 <footer><div class="socials"><a href="https://www.instagram.com/lauracontentclub" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@lauracontentclub" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v12a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 3 2.4 4.8 5 5"/></svg></a></div><p style="margin-top:14px;">© Laura Martins · Lisbon</p></footer>
+<a href="https://pillar.io/lauracontentclub/checkout/c85d7000-6fc2-11ef-a2a5-3324e96d1c68" target="_blank" rel="noopener" class="btn mobile-cta" id="mobile-cta">Schedule a call</a>
+<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-prev" aria-label="Previous photo">←</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next photo">→</button>
+</div>
 
 <script>
   // ---------- Categories and their videos ----------
   const CATEGORIES = [
     { id: 'technology', name: 'Technology & Apps', desc: 'Show your app in action and turn curious viewers into users.',
       videos: [
-        { title: 'Greenscreen Concept', sub: 'English', vimeo: '1252712032' },
-        { title: 'A Day in the Life', sub: 'Portuguese', brand: 'ubereats', vimeo: '1252711925' },
-        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'dogpack', vimeo: '1252946509' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252946884' },
-        { title: 'Street Interview', sub: 'Portuguese', vimeo: '1252712043' }
+        { title: 'Greenscreen Concept', sub: 'English', src: 'videos/technology-1.mp4', poster: 'videos/technology-1.jpg' },
+        { title: 'A Day in the Life', sub: 'Portuguese', brand: 'ubereats', src: 'videos/technology-2.mp4', poster: 'videos/technology-2.jpg' },
+        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'dogpack', src: 'videos/technology-3.mp4', poster: 'videos/technology-3.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: 'videos/technology-4.mp4', poster: 'videos/technology-4.jpg' },
+        { title: 'Street Interview', sub: 'Portuguese', src: 'videos/technology-5.mp4', poster: 'videos/technology-5.jpg' }
       ] },
     { id: 'skincare', name: 'Skincare', desc: 'Real routines that show your skincare working, from first use to daily ritual.',
       videos: [
-        { title: 'Girl Hack', sub: 'Portuguese', vimeo: '1252711873' },
-        { title: 'Bodycare Routine', sub: 'Portuguese', vimeo: '1252711832' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252711843' },
-        { title: 'A Day in My Life', sub: 'Portuguese', vimeo: '1252711835' },
-        { title: 'Product Demo', sub: 'Portuguese', vimeo: '1252711852' }
+        { title: 'Girl Hack', sub: 'Portuguese', src: 'videos/skincare-1.mp4', poster: 'videos/skincare-1.jpg' },
+        { title: 'Bodycare Routine', sub: 'Portuguese', src: 'videos/skincare-2.mp4', poster: 'videos/skincare-2.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: 'videos/skincare-3.mp4', poster: 'videos/skincare-3.jpg' },
+        { title: 'A Day in My Life', sub: 'Portuguese', src: 'videos/skincare-4.mp4', poster: 'videos/skincare-4.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: 'videos/skincare-5.mp4', poster: 'videos/skincare-5.jpg' }
       ] },
     { id: 'makeup', name: 'Makeup', desc: 'Aesthetic, real looks that make your products the ones people want to try.',
       videos: [
-        { title: 'Product Showcase', sub: 'Portuguese', vimeo: '1252711787' },
-        { title: 'GRWM', sub: 'Portuguese', vimeo: '1252711789' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', vimeo: '1252711797' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', vimeo: '1252711817' },
-        { title: 'Organic Content', sub: 'Portuguese', vimeo: '1252711824' }
+        { title: 'Product Showcase', sub: 'Portuguese', src: 'videos/makeup-1.mp4', poster: 'videos/makeup-1.jpg' },
+        { title: 'GRWM', sub: 'Portuguese', src: 'videos/makeup-2.mp4', poster: 'videos/makeup-2.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: 'videos/makeup-3.mp4', poster: 'videos/makeup-3.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: 'videos/makeup-4.mp4', poster: 'videos/makeup-4.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: 'videos/makeup-5.mp4', poster: 'videos/makeup-5.jpg' }
       ] },
     { id: 'haircare', name: 'Haircare', desc: 'Styling and routine videos that show your haircare working on real hair.',
       videos: [
-        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', vimeo: '1252711730' },
-        { title: 'Kit Demonstration', sub: 'Portuguese', vimeo: '1252711751' },
-        { title: 'Trend', sub: 'English', vimeo: '1252711750' },
-        { title: 'Paid Ad', sub: 'Portuguese', vimeo: '1252711758' }
+        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', src: 'videos/haircare-1.mp4', poster: 'videos/haircare-1.jpg' },
+        { title: 'Kit Demonstration', sub: 'Portuguese', src: 'videos/haircare-2.mp4', poster: 'videos/haircare-2.jpg' },
+        { title: 'Trend', sub: 'English', src: 'videos/haircare-3.mp4', poster: 'videos/haircare-3.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: 'videos/haircare-4.mp4', poster: 'videos/haircare-4.jpg' }
       ] },
     { id: 'in-store', name: 'In-Store', desc: 'Turn store visits into footfall with content that shows your space and service.',
       videos: [
-        { title: 'Product Finds', sub: 'Portuguese', vimeo: '1252711624' },
-        { title: 'Product Trends', sub: 'Portuguese', vimeo: '1252711628' },
-        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', vimeo: '1252711622' },
-        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', vimeo: '1252711625' }
+        { title: 'Product Finds', sub: 'Portuguese', src: 'videos/in-store-1.mp4', poster: 'videos/in-store-1.jpg' },
+        { title: 'Product Trends', sub: 'Portuguese', src: 'videos/in-store-2.mp4', poster: 'videos/in-store-2.jpg' },
+        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', src: 'videos/in-store-3.mp4', poster: 'videos/in-store-3.jpg' },
+        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', src: 'videos/in-store-4.mp4', poster: 'videos/in-store-4.jpg' }
       ] },
     { id: 'fashion', name: 'Fashion', desc: 'Real outfits and fit checks that make your pieces easy to imagine wearing.',
       videos: [
-        { title: 'In-Store · Mango', sub: 'Portuguese', vimeo: '1252711576' },
-        { title: 'Trend', sub: 'Portuguese', vimeo: '1252959723' },
-        { title: 'Lace Top Look', sub: 'Portuguese', vimeo: '1252711582' },
-        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', vimeo: '1252959722' }
+        { title: 'In-Store · Mango', sub: 'Portuguese', src: 'videos/fashion-1.mp4', poster: 'videos/fashion-1.jpg' },
+        { title: 'Trend', sub: 'Portuguese', src: 'videos/fashion-2.mp4', poster: 'videos/fashion-2.jpg' },
+        { title: 'Lace Top Look', sub: 'Portuguese', src: 'videos/fashion-3.mp4', poster: 'videos/fashion-3.jpg' },
+        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', src: 'videos/fashion-4.mp4', poster: 'videos/fashion-4.jpg' }
       ] },
     { id: 'home-goods', name: 'Home Goods', desc: 'Products shown in real homes, so your brand feels practical and easy to buy.',
       videos: [
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711473' },
-        { title: 'Product Demo', sub: 'Portuguese', vimeo: '1252711476' },
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711477' },
-        { title: 'Product Demo', sub: 'English', vimeo: '1252711501' },
-        { title: 'Product Review', sub: 'Portuguese', vimeo: '1252711514' }
+        { title: 'Product Review', sub: 'Portuguese', src: 'videos/home-goods-1.mp4', poster: 'videos/home-goods-1.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: 'videos/home-goods-2.mp4', poster: 'videos/home-goods-2.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: 'videos/home-goods-3.mp4', poster: 'videos/home-goods-3.jpg' },
+        { title: 'Product Demo', sub: 'English', src: 'videos/home-goods-4.mp4', poster: 'videos/home-goods-4.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: 'videos/home-goods-5.mp4', poster: 'videos/home-goods-5.jpg' }
       ] },
     { id: 'health-wellness', name: 'Health & Wellness', desc: 'Credible, relatable content that explains your wellness product clearly.',
       videos: [
-        { title: 'Product-Solution', sub: 'Portuguese', vimeo: '1252711120' },
-        { title: 'Product-Solution', sub: 'English', brand: 'alva', vimeo: '1252711178' },
-        { title: 'Talking Head', sub: 'English', vimeo: '1252711176' },
-        { title: 'Organic Video', sub: 'English', brand: 'goodwoman', vimeo: '1252711474' },
-        { title: 'Product Review', sub: 'English', vimeo: '1252711103' }
+        { title: 'Product-Solution', sub: 'Portuguese', src: 'videos/health-wellness-1.mp4', poster: 'videos/health-wellness-1.jpg' },
+        { title: 'Product-Solution', sub: 'English', brand: 'alva', src: 'videos/health-wellness-2.mp4', poster: 'videos/health-wellness-2.jpg' },
+        { title: 'Talking Head', sub: 'English', src: 'videos/health-wellness-3.mp4', poster: 'videos/health-wellness-3.jpg' },
+        { title: 'Organic Video', sub: 'English', brand: 'goodwoman', src: 'videos/health-wellness-4.mp4', poster: 'videos/health-wellness-4.jpg' },
+        { title: 'Product Review', sub: 'English', src: 'videos/health-wellness-5.mp4', poster: 'videos/health-wellness-5.jpg' }
       ] },
     { id: 'food-drinks', name: 'Food & Drinks', desc: 'Mouth-watering recipes and tastings that make people crave what you sell.',
       videos: [
-        { title: 'Experience', sub: 'Portuguese', vimeo: '1252711013' },
-        { title: 'Recipe', sub: 'Portuguese', vimeo: '1252711010' },
-        { title: 'Product Demo', sub: 'English', vimeo: '1252711012' },
-        { title: 'Recipe', sub: 'Portuguese', brand: 'nespresso', vimeo: '1252711102' },
-        { title: 'Interview', sub: 'Portuguese', vimeo: '1252711105' }
+        { title: 'Experience', sub: 'Portuguese', src: 'videos/food-drinks-1.mp4', poster: 'videos/food-drinks-1.jpg' },
+        { title: 'Recipe', sub: 'Portuguese', src: 'videos/food-drinks-2.mp4', poster: 'videos/food-drinks-2.jpg' },
+        { title: 'Product Demo', sub: 'English', src: 'videos/food-drinks-3.mp4', poster: 'videos/food-drinks-3.jpg' },
+        { title: 'Recipe', sub: 'Portuguese', brand: 'nespresso', src: 'videos/food-drinks-4.mp4', poster: 'videos/food-drinks-4.jpg' },
+        { title: 'Interview', sub: 'Portuguese', src: 'videos/food-drinks-5.mp4', poster: 'videos/food-drinks-5.jpg' }
       ] },
     { id: 'events', name: 'Events', desc: 'Event and launch coverage that makes people wish they had been there.',
       videos: [
-        { title: 'PR Invitation', sub: 'Portuguese', vimeo: '1252710647' },
-        { title: 'Event', sub: 'Portuguese', vimeo: '1252961814' },
-        { title: 'PR Invitation', sub: 'Portuguese', vimeo: '1252710646' },
-        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', vimeo: '1252710645' },
-        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', vimeo: '1252711011' }
+        { title: 'PR Invitation', sub: 'Portuguese', src: 'videos/events-1.mp4', poster: 'videos/events-1.jpg' },
+        { title: 'Event', sub: 'Portuguese', src: 'videos/events-2.mp4', poster: 'videos/events-2.jpg' },
+        { title: 'PR Invitation', sub: 'Portuguese', src: 'videos/events-3.mp4', poster: 'videos/events-3.jpg' },
+        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: 'videos/events-4.mp4', poster: 'videos/events-4.jpg' },
+        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: 'videos/events-5.mp4', poster: 'videos/events-5.jpg' }
       ] },
     { id: 'travel', name: 'Travel', desc: 'Your stay in real footage, so guests can picture themselves booking it.', videos: [
-        { title: 'Stay 1', sub: '', vimeo: '1252962432' },
-        { title: 'Stay 2', sub: '', vimeo: '1252962439' },
-        { title: 'Stay 3', sub: '', vimeo: '1252962624' }
+        { title: 'Private Pool Villa', sub: 'Visual tour', src: 'videos/travel-1.mp4', poster: 'videos/travel-1.jpg' },
+        { title: 'Room with a View', sub: 'Visual tour', src: 'videos/travel-2.mp4', poster: 'videos/travel-2.jpg' },
+        { title: 'Mountain View Stay', sub: 'English', src: 'videos/travel-3.mp4', poster: 'videos/travel-3.jpg' },
+        { title: 'Bali Hotel Arrival', sub: 'English', src: 'videos/travel-4.mp4', poster: 'videos/travel-4.jpg' },
+        { title: 'Aparthotel Tour', sub: 'Portuguese', src: 'videos/travel-5.mp4', poster: 'videos/travel-5.jpg' }
       ] },
     { id: 'photography', name: 'Photography', desc: 'Lifestyle and product photography that shows your brand in real life.', videos: [], photos: ['photos/01.jpg', 'photos/02.jpg', 'photos/03.jpg', 'photos/04.jpg', 'photos/05.jpg', 'photos/06.jpg', 'photos/07.jpg', 'photos/08.jpg', 'photos/09.jpg', 'photos/10.jpg'] }
   ];
@@ -818,7 +955,7 @@
     sec.innerHTML = `<div class="wrap">
       <div class="gallery-head">
         <div><span class="label"></span><h2></h2><p></p></div>
-        <div class="gallery-side"><a href="#categories" class="back">← Back to categories</a></div>
+        <div class="gallery-side"><div class="gallery-nav"><button type="button" class="g-prev" aria-label="Previous category">←</button><button type="button" class="g-next" aria-label="Next category">→</button></div></div>
       </div>
       <div class="vids"></div>
     </div>`;
@@ -850,12 +987,12 @@
       card.className = 'vid';
       card.innerHTML = v.vimeo ? `
         <div class="vid-frame vimeo-frame">
-          <iframe src="https://player.vimeo.com/video/${v.vimeo}?api=1&title=0&byline=0&portrait=0&playsinline=1&controls=0&color=6e5a6e" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/${v.vimeo}?api=1&title=0&byline=0&portrait=0&playsinline=1&controls=0&color=6e5a6e" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
           <button class="vimeo-play" type="button" aria-label="Play video"><span>▶</span></button>
         </div>
         <div class="caption"></div><div class="sub"></div>` : `
         <div class="vid-frame">
-          <video src="${v.src}#t=0.1" poster="${v.poster || ''}" preload="metadata" playsinline muted></video>
+          <video src="${v.src}" poster="${v.poster || ''}" preload="none" playsinline></video>
           <div class="play"><span>▶</span></div>
         </div>
         <div class="caption"></div><div class="sub"></div>`;
@@ -898,6 +1035,7 @@
 
   // Case study videos: same click-to-play behaviour
   document.querySelectorAll('.case-vids .vid').forEach(card => {
+    if (card.querySelector('.vimeo-frame')) { initVimeoCard(card); return; }
     const video = card.querySelector('video');
     card.addEventListener('click', () => toggleVideo(card, video));
     video.addEventListener('ended', () => card.classList.remove('playing'));
@@ -944,9 +1082,24 @@
   let idx = 0;
   const step = () => track.children[0].getBoundingClientRect().width + 24;
   const go = i => { idx = (i + quotes) % quotes; track.style.transform = `translateX(-${idx * step()}px)`; };
-  document.getElementById('next').onclick = () => go(idx + 1);
-  document.getElementById('prev').onclick = () => go(idx - 1);
-  setInterval(() => go(idx + 1), 6000);
+  const dotsEl = document.getElementById('dots');
+  for (let d = 0; d < quotes; d++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Testimonial ' + (d + 1));
+    b.onclick = () => go(d);
+    dotsEl.appendChild(b);
+  }
+  const markDots = () => [...dotsEl.children].forEach((b, k) => b.classList.toggle('on', k === idx));
+  const go0 = go;
+  const goDots = i => { go0(i); markDots(); };
+  markDots();
+  document.getElementById('next').onclick = () => goDots(idx + 1);
+  document.getElementById('prev').onclick = () => goDots(idx - 1);
+  [...dotsEl.children].forEach((b, k) => b.onclick = () => goDots(k));
+  let testiPaused = false;
+  track.parentElement.addEventListener('mouseenter', () => testiPaused = true);
+  track.parentElement.addEventListener('mouseleave', () => testiPaused = false);
+  setInterval(() => { if (!testiPaused && !document.hidden) goDots(idx + 1); }, 6000);
   addEventListener('resize', () => go(idx));
 
   // Keyboard access for video cards
@@ -975,6 +1128,122 @@
     });
   }, { rootMargin: '400px' });
   document.querySelectorAll('video').forEach(v => frameObserver.observe(v));
+
+  // ===== v2 =====
+  // Category tabs: one gallery at a time
+  const chipEls = [...catsEl.querySelectorAll('.cat')];
+  const galleryEls = [...galleriesEl.querySelectorAll('.gallery')];
+  function pauseAllVimeo() {
+    vimeoStates.forEach(st => { if (st.playing) vimeoPost(st.frame, 'pause'); st.playing = false; st.wrap.classList.remove('is-playing'); });
+    vimeoPlaying = null;
+    if (currentVideo) { currentVideo.pause(); const c = currentVideo.closest('.vid'); if (c) c.classList.remove('playing'); currentVideo = null; }
+  }
+  function showCategory(id, scroll) {
+    pauseAllVimeo();
+    chipEls.forEach(ch => { const on = ch.dataset.id === id; ch.classList.toggle('on', on); ch.setAttribute('aria-current', on ? 'true' : 'false'); });
+    galleryEls.forEach(g => g.classList.toggle('active', g.id === 'category-' + id));
+    if (scroll) {
+      const top = galleriesEl.getBoundingClientRect().top + scrollY - 70;
+      if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+  chipEls.forEach(ch => ch.addEventListener('click', e => { e.preventDefault(); showCategory(ch.dataset.id, true); }));
+  galleryEls.forEach((g, k) => {
+    const id = n => CATEGORIES[(n + CATEGORIES.length) % CATEGORIES.length].id;
+    g.querySelector('.g-prev').addEventListener('click', () => showCategory(id(k - 1), true));
+    g.querySelector('.g-next').addEventListener('click', () => showCategory(id(k + 1), true));
+  });
+  showCategory(CATEGORIES[0].id, false);
+
+  // Contact form category list
+  const briefCat = document.getElementById('brief-cat');
+  CATEGORIES.forEach(c => { const o = document.createElement('option'); o.textContent = c.name; briefCat.appendChild(o); });
+
+  // Contact form: sends the brief straight to Gmail through FormSubmit
+  const brief = document.getElementById('brief');
+  const briefMsg = document.getElementById('brief-msg');
+  brief.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = brief.querySelector('button[type=submit]');
+    const data = Object.fromEntries(new FormData(brief));
+    if (data._honey) return;
+    data._subject = 'New brief from your portfolio' + (data.brand ? ' · ' + data.brand : '');
+    data._template = 'table';
+    data._replyto = data.email;
+    btn.disabled = true; btn.textContent = 'Sending…'; briefMsg.textContent = '';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/lauramartinsugc@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      });
+      if (!r.ok) throw new Error();
+      brief.reset();
+      briefMsg.textContent = 'Thank you! I will reply within 12–24 h.';
+    } catch (err) {
+      briefMsg.textContent = 'Something went wrong. Please email lauramartinsugc@gmail.com.';
+    }
+    btn.disabled = false; btn.textContent = 'Send brief →';
+  });
+
+  // Rotating word in the hero
+  const rot = document.getElementById('rotator');
+  const words = ['sells', 'converts', 'connects', 'feels real'];
+  let w = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    rot.classList.remove('in'); rot.classList.add('out');
+    setTimeout(() => { w = (w + 1) % words.length; rot.textContent = words[w]; rot.classList.remove('out'); rot.classList.add('in'); }, 350);
+  }, 2600);
+
+  // Scroll progress, back to top, mobile call button, hero parallax
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('to-top');
+  const mobileCta = document.getElementById('mobile-cta');
+  const heroImg = document.querySelector('.hero-photo img');
+  const contactSec = document.getElementById('contact');
+  let ticking = false;
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    const past = scrollY > innerHeight * .8;
+    toTop.classList.toggle('show', past);
+    const inContact = contactSec.getBoundingClientRect().top < innerHeight;
+    mobileCta.classList.toggle('show', past && !inContact);
+    if (heroImg && scrollY < innerHeight) heroImg.style.transform = `translateY(${scrollY * .08}px) scale(1.03)`;
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Highlight the nav link of the section on screen
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
+
+  // Photo lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  let lbList = [], lbI = 0;
+  const lbShow = i => { lbI = (i + lbList.length) % lbList.length; lbImg.src = lbList[lbI].src; };
+  document.querySelectorAll('.photo-gallery img').forEach((img, i, all) => img.addEventListener('click', () => {
+    lbList = [...all]; lbShow(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  }));
+  const lbClose = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); };
+  lb.querySelector('.lb-close').onclick = lbClose;
+  lb.querySelector('.lb-prev').onclick = e => { e.stopPropagation(); lbShow(lbI - 1); };
+  lb.querySelector('.lb-next').onclick = e => { e.stopPropagation(); lbShow(lbI + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+    if (e.key === 'ArrowRight') lbShow(lbI + 1);
+  });
 
   // Always open the page at the top, not at the last scroll position
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
