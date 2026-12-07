@@ -27,7 +27,7 @@
     --radius: 22px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
   body {
     font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden;
@@ -579,6 +579,8 @@
     border-radius: 999px; padding: 12px 20px; font-size: 14px; }
 
   #travel-photos .photo-gallery { margin-top: 40px; }
+  .travel-link { margin-top: 18px; background: #fff; color: var(--plum); box-shadow: none; }
+  .travel-link:hover { background: var(--pink); color: #fff; }
   @media (max-width: 960px) { nav .nav-links.top-links { display: flex; gap: 18px; } }
   @media (max-width: 700px) {
     nav .nav-links.top-links { gap: 14px; font-size: 13px; }
@@ -1396,7 +1398,7 @@
     chipEls.forEach(ch => { const on = ch.dataset.id === id; ch.classList.toggle('on', on); ch.setAttribute('aria-current', on ? 'true' : 'false'); });
     galleryEls.forEach(g => g.classList.toggle('active', g.id === 'category-' + id));
     if (scroll) {
-      const top = galleriesEl.getBoundingClientRect().top + scrollY - 70;
+      const top = galleriesEl.getBoundingClientRect().top + scrollY - 125;
       if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
     }
   }
@@ -1504,6 +1506,14 @@
     if (e.key === 'ArrowLeft') lbShow(lbI - 1);
     if (e.key === 'ArrowRight') lbShow(lbI + 1);
   });
+
+  // UGC > Travel category: button to the Travel page
+  const travelHead = document.querySelector('#category-travel .gallery-head > div');
+  if (travelHead) {
+    const go = document.createElement('a');
+    go.href = '#travel'; go.className = 'btn travel-link'; go.textContent = 'Explore my Travel page →';
+    travelHead.appendChild(go);
+  }
 
   // Pages: Home, UGC and Travel
   const VIEWS = ['home', 'ugc', 'travel'];
