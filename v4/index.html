@@ -581,6 +581,14 @@
   #travel-photos .photo-gallery { margin-top: 40px; }
   #galleries .gallery { display: block !important; }
   #galleries .gallery + .gallery { border-top: 1px solid rgba(255,255,255,.08); }
+  .case-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); grid-template-rows: auto auto auto 1fr; column-gap: 28px; }
+  .case-side .sub { align-self: start; }
+  .case-side > :not(.case-vids) { grid-column: 1; }
+  .case-side .period { justify-self: start; align-self: start; white-space: nowrap; }
+  .case-side .big { font-size: clamp(48px, 5vw, 76px); }
+  .case-side .case-vids { grid-column: 2; grid-row: 1 / 5; margin-top: 0; grid-template-columns: 1fr; align-self: start; }
+  @media (max-width: 960px) { .case-side { grid-template-columns: minmax(0, 1fr) minmax(0, 170px); column-gap: 18px; } }
+  @media (max-width: 520px) { .case-side { display: block; } .case-side .case-vids { margin-top: 24px; grid-template-columns: minmax(0, 220px); } }
   .results-grid .certs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   @media (max-width: 960px) { .results-grid .certs { grid-template-columns: 1fr; } }
   .travel-link { margin-top: 18px; background: #fff; color: var(--plum); box-shadow: none; }
@@ -748,7 +756,7 @@
           </div>
         </div>
         </div>
-        <div class="case reveal">
+        <div class="case case-side reveal">
           <span class="period">Paid ad · 6+ months running</span>
           <h3>Case study · Chemz</h3>
           <div class="big">344K</div>
