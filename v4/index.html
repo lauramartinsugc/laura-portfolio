@@ -579,6 +579,18 @@
     border-radius: 999px; padding: 12px 20px; font-size: 14px; }
 
   #travel-photos .photo-gallery { margin-top: 40px; }
+  /* smaller About me and category cards */
+  .about-me .about h2 { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: 16px; }
+  .about-me .about p { font-size: 15px; }
+  .about-me .collage { height: 440px; }
+  #categories .cats { gap: 12px; margin-top: 36px; }
+  #categories .cat { padding: 14px 16px; border-radius: 16px; gap: 3px; }
+  #categories .cat h3 { font-size: 17px; }
+  #categories .cat p { font-size: 12px; line-height: 1.45; }
+  #categories .cat .n { font-size: 11px; }
+  #categories .cat::after { top: 12px; right: 14px; font-size: 15px; }
+  @media (max-width: 700px) { .about-me .collage { height: 340px; } }
+  @media (max-width: 620px) { #categories .cats { grid-template-columns: 1fr 1fr; gap: 10px; } #categories .cat { padding: 12px 12px; } #categories .cat h3 { font-size: 15px; padding-right: 14px; } #categories .cat p { font-size: 11px; } }
   #galleries .gallery { display: block !important; }
   #galleries .gallery + .gallery { border-top: 1px solid rgba(255,255,255,.08); }
   .case-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); grid-template-rows: auto auto auto 1fr; column-gap: 28px; }
