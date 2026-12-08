@@ -707,6 +707,22 @@
     #galleries .vids:has(> :nth-child(6)) { grid-template-columns: repeat(6, 1fr); gap: 14px; }
     #galleries .photo-gallery { grid-template-columns: repeat(6, 1fr); }
   }
+  /* Travel galleries: title beside 3 videos */
+  @media (min-width: 961px) {
+    #travel .tgal .wrap { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 56px; align-items: center; }
+    #travel .tgal .gallery-head { margin: 0; display: block; }
+    #travel .tgal .gallery-head h2 { margin: 8px 0 10px; line-height: 1.15; white-space: normal; overflow-wrap: break-word; font-size: clamp(22px, 2.1vw, 28px); }
+    #travel .tgal .gallery-head > div { min-width: 0; }
+    #travel .tgal .gallery-head p { margin: 0; white-space: normal; }
+    #travel .tgal .tgal-n { display: inline-block; margin-top: 22px; padding-top: 14px; border-top: 2px solid var(--pink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+    #travel .tgal .vids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; max-width: 780px; width: 100%; }
+    #travel .tgal:nth-of-type(even) .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 250px); }
+    #travel .tgal:nth-of-type(even) .gallery-head { order: 2; text-align: right; }
+    #travel .tgal:nth-of-type(even) .vids { justify-self: start; }
+    #travel .tgal .wrap > .vids { justify-self: end; }
+    #travel .tgal:nth-of-type(even) .wrap > .vids { justify-self: start; }
+  }
+  @media (max-width: 960px) { #travel .tgal .tgal-n { display: none; } }
 </style>
 </head>
 <body>
@@ -1063,7 +1079,7 @@
     <span class="label reveal" style="margin-top:34px">Portfolio</span>
     <h2 class="reveal">A sneak peek of my <span class="hl">travel</span> work</h2>
     <div class="cats travel-cats">
-      <a class="cat" href="#t-moov"><span class="n">01</span><div><h3>Moov Apartments Boavista</h3><p>Porto, Portugal · 4 videos</p></div></a>
+      <a class="cat" href="#t-moov"><span class="n">01</span><div><h3>Moov Apartments Boavista</h3><p>Porto, Portugal · 3 videos</p></div></a>
       <a class="cat" href="#t-whitegoose"><span class="n">02</span><div><h3>White Goose Hotel</h3><p>Bali, Indonesia · 3 videos</p></div></a>
       <a class="cat" href="#t-melia"><span class="n">03</span><div><h3>Meliá Hotels</h3><p>Sierra Nevada, Spain · 3 videos</p></div></a>
       <a class="cat" href="#t-wyndham"><span class="n">04</span><div><h3>Wyndham Hotels and Resorts</h3><p>Algarve, Portugal · 3 videos</p></div></a>
@@ -1073,9 +1089,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-moov">
+<section class="section gallery tgal" id="t-moov">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Moov Apartments Boavista</h2><p>Porto, Portugal</p></div></div>
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Moov Apartments Boavista</h2><p>Porto, Portugal</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1083,13 +1099,6 @@
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
-        </div>
-        <div class="vid">
-          <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/4d01a992a372ecdaae92274f09e69bac.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/96b6459d33baf7f1a887c77e1d0eed5d.jpg" preload="none" playsinline></video>
-            <div class="play"><span>▶</span></div>
-          </div>
-          <div class="caption">Morning Routine</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
@@ -1108,9 +1117,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-whitegoose">
+<section class="section gallery tgal" id="t-whitegoose">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>White Goose Hotel</h2><p>Bali, Indonesia</p></div></div>
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>White Goose Hotel</h2><p>Bali, Indonesia</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1136,9 +1145,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-melia">
+<section class="section gallery tgal" id="t-melia">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Meliá Hotels</h2><p>Sierra Nevada, Spain</p></div></div>
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Meliá Hotels</h2><p>Sierra Nevada, Spain</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1164,9 +1173,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-wyndham">
+<section class="section gallery tgal" id="t-wyndham">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Wyndham Hotels and Resorts</h2><p>Algarve, Portugal</p></div></div>
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Wyndham Hotels and Resorts</h2><p>Algarve, Portugal</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1192,9 +1201,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-villas">
+<section class="section gallery tgal" id="t-villas">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Villas & Airbnb</span><h2>Property Videos</h2><p>Villas in Bali</p></div></div>
+    <div class="gallery-head"><div><span class="label">Villas & Airbnb</span><h2>Property Videos</h2><p>Villas in Bali</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1220,9 +1229,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-hotels">
+<section class="section gallery tgal" id="t-hotels">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Hotels</span><h2>Hotel Videos</h2><p>Hotel L’Escalet</p></div></div>
+    <div class="gallery-head"><div><span class="label">Hotels</span><h2>Hotel Videos</h2><p>Hotel L’Escalet</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
@@ -1248,9 +1257,9 @@
     </div>
   </div>
 </section>
-<section class="section gallery" id="t-restaurants">
+<section class="section gallery tgal" id="t-restaurants">
   <div class="wrap">
-    <div class="gallery-head"><div><span class="label">Restaurants</span><h2>Restaurants & Travel Spots</h2><p>Bali and Lisbon</p></div></div>
+    <div class="gallery-head"><div><span class="label">Restaurants</span><h2>Restaurants & Travel Spots</h2><p>Bali and Lisbon</p><span class="tgal-n">03 videos</span></div></div>
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
