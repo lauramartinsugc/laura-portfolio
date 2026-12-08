@@ -579,6 +579,8 @@
     border-radius: 999px; padding: 12px 20px; font-size: 14px; }
 
   #travel-photos .photo-gallery { margin-top: 40px; }
+  #galleries .gallery { display: block !important; }
+  #galleries .gallery + .gallery { border-top: 1px solid rgba(255,255,255,.08); }
   .results-grid .certs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   @media (max-width: 960px) { .results-grid .certs { grid-template-columns: 1fr; } }
   .travel-link { margin-top: 18px; background: #fff; color: var(--plum); box-shadow: none; }
@@ -1420,7 +1422,7 @@
     chipEls.forEach(ch => { const on = ch.dataset.id === id; ch.classList.toggle('on', on); ch.setAttribute('aria-current', on ? 'true' : 'false'); });
     galleryEls.forEach(g => g.classList.toggle('active', g.id === 'category-' + id));
     if (scroll) {
-      const top = galleriesEl.getBoundingClientRect().top + scrollY - 125;
+      const top = document.getElementById('category-' + id).getBoundingClientRect().top + scrollY - 110;
       if (Math.abs(scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
     }
   }
@@ -1528,6 +1530,14 @@
     if (e.key === 'ArrowLeft') lbShow(lbI - 1);
     if (e.key === 'ArrowRight') lbShow(lbI + 1);
   });
+
+  // UGC: every category gallery stays on the page; the card of the gallery on screen is highlighted
+  const gSpy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const id = e.target.id.replace('category-', '');
+    chipEls.forEach(c => c.classList.toggle('on', c.dataset.id === id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  galleryEls.forEach(g => gSpy.observe(g));
 
   // UGC > Travel category: button to the Travel page
   const travelHead = document.querySelector('#category-travel .gallery-head > div');
