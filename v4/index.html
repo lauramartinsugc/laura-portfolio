@@ -590,6 +590,32 @@
   #categories .cat .n { font-size: 11px; }
   #categories .cat::after { top: 12px; right: 14px; font-size: 15px; }
   @media (max-width: 700px) { .about-me .collage { height: 340px; } }
+  /* calmer, scroll-friendly sizes across the site */
+  .section { padding: 52px 0; }
+  .section h2, .gallery h2, .contact h2, .about-me .about h2 { font-size: clamp(22px, 2.3vw, 30px); }
+  #categories .cats, .pick-grid, .services, .results-grid { margin-top: 30px; }
+  .label { margin-bottom: 10px; }
+  .gallery-head { margin-bottom: 22px; }
+  .gallery-head p { font-size: 14px; }
+  .service { padding: 26px; }
+  .service h3 { font-size: 19px; margin-bottom: 12px; }
+  .service li { font-size: 14px; padding: 5px 0; }
+  .service .icon { transform: scale(.85); transform-origin: left center; }
+  .monthly { font-size: clamp(14px, 1.3vw, 17px); margin-top: 28px; }
+  .steps { margin-top: 36px; }
+  .step h3 { font-size: 18px; }
+  .step p { font-size: 14px; }
+  .quote p { font-size: 15px; }
+  .contact p.lead { font-size: clamp(15px, 1.5vw, 17px); margin: 16px auto 28px; }
+  /* service picker on Home: smaller cards */
+  .pick-grid { gap: 18px; }
+  #ugc .hero h1, #travel .hero h1 { font-size: clamp(38px, 5vw, 64px); }
+  #ugc .hero, #travel .hero { padding-bottom: 50px; }
+  .pick-card { padding: 12px 12px 16px; border-radius: 20px; gap: 6px; }
+  .pick-card img { aspect-ratio: 2 / 1; border-radius: 14px; }
+  .pick-card h3 { font-size: 22px; margin-top: 4px; }
+  .pick-card p { font-size: 13.5px; }
+  .pick-go { padding: 9px 16px; font-size: 13px; margin-top: 4px; }
   @media (max-width: 620px) { #categories .cats { grid-template-columns: 1fr 1fr; gap: 10px; } #categories .cat { padding: 12px 12px; } #categories .cat h3 { font-size: 15px; padding-right: 14px; } #categories .cat p { font-size: 11px; } }
   #galleries .gallery { display: block !important; }
   #galleries .gallery + .gallery { border-top: 1px solid rgba(255,255,255,.08); }
