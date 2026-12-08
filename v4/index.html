@@ -703,6 +703,10 @@
   }
   @media (max-width: 520px) { .ugc-cover { height: 330px; } .uc-tag { font-size: 11.5px; padding: 6px 11px; } }
   @media (prefers-reduced-motion: reduce) { .uc-phone { animation: none; } }
+  @media (min-width: 1081px) {
+    #galleries .vids:has(> :nth-child(6)) { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    #galleries .photo-gallery { grid-template-columns: repeat(6, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -1411,71 +1415,78 @@
     { id: 'skincare', name: 'Skincare', desc: 'Real routines that show your skincare working, from first use to daily ritual.',
       videos: [
         { title: 'Girl Hack', sub: 'Portuguese', src: '../videos/skincare-1.mp4', poster: '../videos/skincare-1.jpg' },
-        { title: 'Bodycare Routine', sub: 'Portuguese', src: '../videos/skincare-2.mp4', poster: '../videos/skincare-2.jpg' },
-        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/skincare-3.mp4', poster: '../videos/skincare-3.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/skincare-5.mp4', poster: '../videos/skincare-5.jpg' },
+        { title: 'First Impressions', sub: 'Portuguese', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/3a070c02794ef75300b007f175347eb2.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/1d7094a3e309ba8723a7cbf35498b985.jpg' },
         { title: 'A Day in My Life', sub: 'Portuguese', src: '../videos/skincare-4.mp4', poster: '../videos/skincare-4.jpg' },
-        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/skincare-5.mp4', poster: '../videos/skincare-5.jpg' }
+        { title: 'Bodycare Routine', sub: 'Portuguese', src: '../videos/skincare-2.mp4', poster: '../videos/skincare-2.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/skincare-3.mp4', poster: '../videos/skincare-3.jpg' }
       ] },
     { id: 'makeup', name: 'Makeup', desc: 'Aesthetic, real looks that make your products the ones people want to try.',
       videos: [
-        { title: 'Product Showcase', sub: 'Portuguese', src: '../videos/makeup-1.mp4', poster: '../videos/makeup-1.jpg' },
-        { title: 'GRWM', sub: 'Portuguese', src: '../videos/makeup-2.mp4', poster: '../videos/makeup-2.jpg' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-3.mp4', poster: '../videos/makeup-3.jpg' },
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-5.mp4', poster: '../videos/makeup-5.jpg' },
         { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-4.mp4', poster: '../videos/makeup-4.jpg' },
-        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-5.mp4', poster: '../videos/makeup-5.jpg' }
+        { title: 'Organic Content', sub: 'Portuguese', brand: 'benefit', src: '../videos/makeup-3.mp4', poster: '../videos/makeup-3.jpg' },
+        { title: 'GRWM', sub: 'Portuguese', src: '../videos/makeup-2.mp4', poster: '../videos/makeup-2.jpg' },
+        { title: 'Product Showcase', sub: 'Portuguese', src: '../videos/makeup-1.mp4', poster: '../videos/makeup-1.jpg' }
       ] },
     { id: 'haircare', name: 'Haircare', desc: 'Styling and routine videos that show your haircare working on real hair.',
       videos: [
-        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', src: '../videos/haircare-1.mp4', poster: '../videos/haircare-1.jpg' },
+        { title: 'Haircare Tips', sub: 'English', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/b6f2b6d1a1678675a0c6febbc3c59f00.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/d13aa87ffd6b7d1321c1252e6fa92eef.jpg' },
+        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/haircare-4.mp4', poster: '../videos/haircare-4.jpg' },
         { title: 'Kit Demonstration', sub: 'Portuguese', src: '../videos/haircare-2.mp4', poster: '../videos/haircare-2.jpg' },
-        { title: 'Trend', sub: 'English', src: '../videos/haircare-3.mp4', poster: '../videos/haircare-3.jpg' },
-        { title: 'Paid Ad', sub: 'Portuguese', src: '../videos/haircare-4.mp4', poster: '../videos/haircare-4.jpg' }
+        { title: 'Fun Trend Concept', sub: 'Trend', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/09e0917cfaeddc58649e31b92ab679f5.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/748f47ecb236d273c8dad7765a4e1fbe.jpg' },
+        { title: 'Problem-Solution', sub: 'Portuguese', brand: 'cecotec', src: '../videos/haircare-1.mp4', poster: '../videos/haircare-1.jpg' },
+        { title: 'Trend', sub: 'English', src: '../videos/haircare-3.mp4', poster: '../videos/haircare-3.jpg' }
       ] },
     { id: 'in-store', name: 'In-Store', desc: 'Turn store visits into footfall with content that shows your space and service.',
       videos: [
         { title: 'Product Finds', sub: 'Portuguese', src: '../videos/in-store-1.mp4', poster: '../videos/in-store-1.jpg' },
         { title: 'Product Trends', sub: 'Portuguese', src: '../videos/in-store-2.mp4', poster: '../videos/in-store-2.jpg' },
-        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-3.mp4', poster: '../videos/in-store-3.jpg' },
-        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-4.mp4', poster: '../videos/in-store-4.jpg' }
+        { title: 'Instagram Takeover', sub: 'Portuguese · 3.9M views', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/55cc63b6588895ffece56581bfb99c30.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/6a4b5fc9237f50cd49821f5e58b204a9.jpg' },
+        { title: 'Interaction with Clients', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-4.mp4', poster: '../videos/in-store-4.jpg' },
+        { title: 'Normal App Rewards', sub: 'Portuguese', brand: 'normal', src: '../videos/in-store-3.mp4', poster: '../videos/in-store-3.jpg' }
       ] },
     { id: 'fashion', name: 'Fashion', desc: 'Real outfits and fit checks that make your pieces easy to imagine wearing.',
       videos: [
+        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', src: '../videos/fashion-4.mp4', poster: '../videos/fashion-4.jpg' },
         { title: 'In-Store · Mango', sub: 'Portuguese', src: '../videos/fashion-1.mp4', poster: '../videos/fashion-1.jpg' },
-        { title: 'Trend', sub: 'Portuguese', src: '../videos/fashion-2.mp4', poster: '../videos/fashion-2.jpg' },
+        { title: 'Fit & Performance', sub: 'Shows fit, function & performance', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/121586196a6a6c1a3847a19d4f13819b.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/f88c8c129cb10191283d6ce0e8cfda19.jpg' },
         { title: 'Lace Top Look', sub: 'Portuguese', src: '../videos/fashion-3.mp4', poster: '../videos/fashion-3.jpg' },
-        { title: 'Slow Summer Days', sub: 'Portuguese', brand: 'drope', src: '../videos/fashion-4.mp4', poster: '../videos/fashion-4.jpg' }
+        { title: 'Trend', sub: 'Portuguese', src: '../videos/fashion-2.mp4', poster: '../videos/fashion-2.jpg' }
       ] },
     { id: 'home-goods', name: 'Home Goods', desc: 'Products shown in real homes, so your brand feels practical and easy to buy.',
       videos: [
-        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-1.mp4', poster: '../videos/home-goods-1.jpg' },
-        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/home-goods-2.mp4', poster: '../videos/home-goods-2.jpg' },
-        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-3.mp4', poster: '../videos/home-goods-3.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-5.mp4', poster: '../videos/home-goods-5.jpg' },
         { title: 'Product Demo', sub: 'English', src: '../videos/home-goods-4.mp4', poster: '../videos/home-goods-4.jpg' },
-        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-5.mp4', poster: '../videos/home-goods-5.jpg' }
+        { title: 'Product Demo', sub: 'English', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/0a55f0f4385f91e084d397fe6824cfad.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/f57018218c0f512bb5147ef671d3210d.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-3.mp4', poster: '../videos/home-goods-3.jpg' },
+        { title: 'Product Review', sub: 'Portuguese', src: '../videos/home-goods-1.mp4', poster: '../videos/home-goods-1.jpg' },
+        { title: 'Product Demo', sub: 'Portuguese', src: '../videos/home-goods-2.mp4', poster: '../videos/home-goods-2.jpg' }
       ] },
     { id: 'health-wellness', name: 'Health & Wellness', desc: 'Credible, relatable content that explains your wellness product clearly.',
       videos: [
         { title: 'Product-Solution', sub: 'Portuguese', src: '../videos/health-wellness-1.mp4', poster: '../videos/health-wellness-1.jpg' },
-        { title: 'Product-Solution', sub: 'English', brand: 'alva', src: '../videos/health-wellness-2.mp4', poster: '../videos/health-wellness-2.jpg' },
-        { title: 'Talking Head', sub: 'English', src: '../videos/health-wellness-3.mp4', poster: '../videos/health-wellness-3.jpg' },
         { title: 'Organic Video', sub: 'English', brand: 'goodwoman', src: '../videos/health-wellness-4.mp4', poster: '../videos/health-wellness-4.jpg' },
-        { title: 'Product Review', sub: 'English', src: '../videos/health-wellness-5.mp4', poster: '../videos/health-wellness-5.jpg' }
+        { title: 'Product Review', sub: 'English', src: '../videos/health-wellness-5.mp4', poster: '../videos/health-wellness-5.jpg' },
+        { title: 'Talking Head', sub: 'English', src: '../videos/health-wellness-3.mp4', poster: '../videos/health-wellness-3.jpg' },
+        { title: 'Product-Solution', sub: 'English', brand: 'alva', src: '../videos/health-wellness-2.mp4', poster: '../videos/health-wellness-2.jpg' }
       ] },
     { id: 'food-drinks', name: 'Food & Drinks', desc: 'Mouth-watering recipes and tastings that make people crave what you sell.',
       videos: [
-        { title: 'Experience', sub: 'Portuguese', src: '../videos/food-drinks-1.mp4', poster: '../videos/food-drinks-1.jpg' },
-        { title: 'Recipe', sub: 'Portuguese', src: '../videos/food-drinks-2.mp4', poster: '../videos/food-drinks-2.jpg' },
-        { title: 'Product Demo', sub: 'English', src: '../videos/food-drinks-3.mp4', poster: '../videos/food-drinks-3.jpg' },
         { title: 'Recipe', sub: 'Portuguese', brand: 'nespresso', src: '../videos/food-drinks-4.mp4', poster: '../videos/food-drinks-4.jpg' },
-        { title: 'Interview', sub: 'Portuguese', src: '../videos/food-drinks-5.mp4', poster: '../videos/food-drinks-5.jpg' }
+        { title: 'Interview', sub: 'Portuguese', src: '../videos/food-drinks-5.mp4', poster: '../videos/food-drinks-5.jpg' },
+        { title: 'Product Demo', sub: 'English', src: '../videos/food-drinks-3.mp4', poster: '../videos/food-drinks-3.jpg' },
+        { title: 'Recipe', sub: 'Portuguese', src: '../videos/food-drinks-2.mp4', poster: '../videos/food-drinks-2.jpg' },
+        { title: 'Experience', sub: 'Food experience', src: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/374d9da188fdb0810fc0488b052f213a.mp4', poster: 'https://lauramartins-ugc-creator.my.canva.site/_assets/video/fa609f7dad780cd2fe226bc1d607ccf3.jpg' },
+        { title: 'Experience', sub: 'Portuguese', src: '../videos/food-drinks-1.mp4', poster: '../videos/food-drinks-1.jpg' }
       ] },
     { id: 'events', name: 'Events', desc: 'Event and launch coverage that makes people wish they had been there.',
       videos: [
-        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-1.mp4', poster: '../videos/events-1.jpg' },
+        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: '../videos/events-5.mp4', poster: '../videos/events-5.jpg' },
         { title: 'Event', sub: 'Portuguese', src: '../videos/events-2.mp4', poster: '../videos/events-2.jpg' },
-        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-3.mp4', poster: '../videos/events-3.jpg' },
         { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: '../videos/events-4.mp4', poster: '../videos/events-4.jpg' },
-        { title: 'Moeve Showcase', sub: 'Portuguese · Moeve', brand: 'moeve', src: '../videos/events-5.mp4', poster: '../videos/events-5.jpg' }
+        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-3.mp4', poster: '../videos/events-3.jpg' },
+        { title: 'PR Invitation', sub: 'Portuguese', src: '../videos/events-1.mp4', poster: '../videos/events-1.jpg' }
       ] },
     { id: 'travel', name: 'Travel', desc: 'Your stay in real footage, so guests can picture themselves booking it.', videos: [
         { title: 'Private Pool Villa', sub: 'Visual tour', src: '../videos/travel-1.mp4', poster: '../videos/travel-1.jpg' },
@@ -1484,7 +1495,7 @@
         { title: 'Bali Hotel Arrival', sub: 'English', src: '../videos/travel-4.mp4', poster: '../videos/travel-4.jpg' },
         { title: 'Aparthotel Tour', sub: 'Portuguese', src: '../videos/travel-5.mp4', poster: '../videos/travel-5.jpg' }
       ] },
-    { id: 'photography', name: 'Photography', desc: 'Lifestyle and product photography that shows your brand in real life.', videos: [], photos: ['../photos/01.jpg', '../photos/02.jpg', '../photos/03.jpg', '../photos/04.jpg', '../photos/05.jpg', '../photos/06.jpg', '../photos/07.jpg', '../photos/08.jpg', '../photos/09.jpg', '../photos/10.jpg'] }
+    { id: 'photography', name: 'Photography', desc: 'Lifestyle and product photography that shows your brand in real life.', videos: [], photos: ['../photos/09.jpg', '../photos/04.jpg', 'https://lauramartins-ugc-creator.my.canva.site/_assets/media/97120907426cd6f5b05932c5ab242c83.jpg', '../photos/08.jpg', 'https://lauramartins-ugc-creator.my.canva.site/_assets/media/7dd6df62e9d27c2c3d533e465283a58f.png', '../photos/02.jpg', '../photos/01.jpg', '../photos/06.jpg', '../photos/03.jpg', '../photos/10.jpg', 'https://lauramartins-ugc-creator.my.canva.site/_assets/media/c475f426e779ddcdc1d29b689f451b33.png', '../photos/05.jpg'] }
   ];
 
   const catsEl = document.getElementById('cats');
