@@ -579,6 +579,17 @@
     border-radius: 999px; padding: 12px 20px; font-size: 14px; }
 
   #travel-photos .photo-gallery { margin-top: 40px; }
+  .trusted-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 30px 44px; background: #fff; border-radius: 22px; padding: 22px 30px; box-shadow: 0 10px 30px -22px rgba(79,63,80,.4); }
+  .trusted-logos img { height: 34px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .8; }
+  .travel-cats { gap: 12px; margin-top: 26px; grid-template-columns: repeat(4, 1fr); }
+  .travel-cats .cat { padding: 14px 16px; border-radius: 16px; gap: 3px; }
+  .travel-cats .cat h3 { font-size: 17px; }
+  .travel-cats .cat p { font-size: 12px; }
+  .travel-cats .cat .n { font-size: 11px; }
+  .travel-cats .cat::after { content: '↓'; top: 12px; right: 14px; font-size: 15px; }
+  #travel .gallery + .gallery { border-top: 1px solid rgba(255,255,255,.08); }
+  @media (max-width: 960px) { .travel-cats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .travel-cats .cat h3 { font-size: 15px; } .trusted-logos { gap: 18px 26px; padding: 16px 18px; } .trusted-logos img { height: 26px; } }
   /* smaller About me and category cards */
   .about-me .about h2 { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: 16px; }
   .about-me .about p { font-size: 15px; }
@@ -1007,46 +1018,222 @@
   </div>
 </header>
 
-<section class="section gallery" id="travel-work">
+<section class="section trusted" id="travel-work">
   <div class="wrap">
-    <div class="gallery-head">
-      <div><span class="label">Portfolio</span><h2>A sneak peek of my travel work</h2><p>Hotels, villas and stays, filmed the way guests experience them.</p></div>
+    <span class="label reveal">Trusted by</span>
+    <div class="trusted-logos reveal"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/8bb999847ba1b4eb0b140dd3324cd4d4.png" alt="" loading="lazy"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/6376df1814cddcd67d475297e0add98c.png" alt="" loading="lazy"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/63d396ba1a3a5951b193363ab2bd5da3.png" alt="" loading="lazy"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/4cfa62bb3f081b933db062f5f33b9650.png" alt="" loading="lazy"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/89bd6b110c9d885666d9dff457c65947.png" alt="" loading="lazy"><img src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/media/6dad48b37c5d5c1133e6aa0775875940.png" alt="" loading="lazy"></div>
+    <span class="label reveal" style="margin-top:34px">Portfolio</span>
+    <h2 class="reveal">A sneak peek of my <span class="hl">travel</span> work</h2>
+    <div class="cats travel-cats">
+      <a class="cat" href="#t-moov"><span class="n">01</span><div><h3>Moov Apartments Boavista</h3><p>Porto, Portugal · 4 videos</p></div></a>
+      <a class="cat" href="#t-whitegoose"><span class="n">02</span><div><h3>White Goose Hotel</h3><p>Bali, Indonesia · 3 videos</p></div></a>
+      <a class="cat" href="#t-melia"><span class="n">03</span><div><h3>Meliá Hotels</h3><p>Sierra Nevada, Spain · 3 videos</p></div></a>
+      <a class="cat" href="#t-wyndham"><span class="n">04</span><div><h3>Wyndham Hotels and Resorts</h3><p>Algarve, Portugal · 3 videos</p></div></a>
+      <a class="cat" href="#t-villas"><span class="n">05</span><div><h3>Property Videos</h3><p>Villas in Bali · 3 videos</p></div></a>
+      <a class="cat" href="#t-hotels"><span class="n">06</span><div><h3>Hotel Videos</h3><p>Hotel L’Escalet · 3 videos</p></div></a>
+      <a class="cat" href="#t-restaurants"><span class="n">07</span><div><h3>Restaurants & Travel Spots</h3><p>Bali and Lisbon · 3 videos</p></div></a>
     </div>
-    <div class="vids travel-vids">
+  </div>
+</section>
+<section class="section gallery" id="t-moov">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Moov Apartments Boavista</h2><p>Porto, Portugal</p></div></div>
+    <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="../videos/travel-1.mp4" poster="../videos/travel-1.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0624b89a7e63f35b5344a04c75bf864d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b40ddd1cfbfd6bbca6ae0566f3b90697.jpg" preload="none" playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
-          <div class="caption">Private Pool Villa</div><div class="sub">Visual tour</div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="../videos/travel-2.mp4" poster="../videos/travel-2.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/4d01a992a372ecdaae92274f09e69bac.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/96b6459d33baf7f1a887c77e1d0eed5d.jpg" preload="none" playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
-          <div class="caption">Room with a View</div><div class="sub">Visual tour</div>
+          <div class="caption">Morning Routine</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="../videos/travel-3.mp4" poster="../videos/travel-3.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d349aab3a271ee0a82656428d80bf911.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70bcfb2bdb63c5752a231d58e81d09bc.jpg" preload="none" playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
-          <div class="caption">Mountain View Stay</div><div class="sub">English</div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="../videos/travel-4.mp4" poster="../videos/travel-4.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b2bd2beba7a4f6febcaa3fbefafb436b.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b7d5ddb5146cf4c39edb95674f6fbbb.jpg" preload="none" playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
-          <div class="caption">Bali Hotel Arrival</div><div class="sub">English</div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-whitegoose">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>White Goose Hotel</h2><p>Bali, Indonesia</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/88f99e6616b71c7f865d0117ca322d3e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/78b22ffc2fcff50de6a618a44cc07711.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="../videos/travel-5.mp4" poster="../videos/travel-5.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/eb156bc756435cad7c99378ab09291eb.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e6fe6d924498ed459ca188d1412489b5.jpg" preload="none" playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
-          <div class="caption">Aparthotel Tour</div><div class="sub">Portuguese</div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42f15cf01defa7e84f7b41c4a47039c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ac5a567f3fe86d5e70124fd551ca4c38.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-melia">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Meliá Hotels</h2><p>Sierra Nevada, Spain</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/682a271b9cf6e2e0349932dfb64816a9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a900f741fc45f5fa20bc4c15cd27ef4f.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6091a49afbd47cbc6da9e91bb791a733.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70c74b3633322e95dc4a83264a33f665.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6af8786aa00ca404a63a1396a143e7b8.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/edd7818db24106cbe23c1d4121ad38b8.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-wyndham">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Hotel experience</span><h2>Wyndham Hotels and Resorts</h2><p>Algarve, Portugal</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b859c161cc43fa01dd393c0ec10cb08e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcafb33910593a4c50463cb7f07e42f2.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5412d646e6d355eb6d90f9dc64f0b0a4.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/c5420a3a9a4e91e50a8dfbb2ea07358e.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ae838a6a739c5afe1575688aa7e09707.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e08981bd81ae6859e2b79f0ecd87fa34.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel Experience</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-villas">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Villas & Airbnb</span><h2>Property Videos</h2><p>Villas in Bali</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0ac7bc026615ae561f827398af1fac41.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b90b36c444aaf9f20a1100bc52a0842b.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">The Dreamland Villa, Bali</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ed5ae518e0e7b0da183d3806aee727f6.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/1be22300f157ad255d0169238a9fd14e.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Uluwatu Villa, Bali</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0b484d1e08632fd20e863fbc7112540c.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/69e0db2de837bdfab6b67bbaffd5746b.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Emana Akatara, Bali</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-hotels">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Hotels</span><h2>Hotel Videos</h2><p>Hotel L’Escalet</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcdf3ace532065e89c38bd41d9979d27.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/dc5febfb3c553dd15513c182c2b7501e.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/8f556a0380d3072c205b5852f6cbd282.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42bc99f5be46572872ee2e8ae34cd9fc.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d95b7cd10935cd906949f8e737c6e414.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/7dd8de25d9456eafeb8d5e3a737663f1.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
+        </div>
+    </div>
+  </div>
+</section>
+<section class="section gallery" id="t-restaurants">
+  <div class="wrap">
+    <div class="gallery-head"><div><span class="label">Restaurants</span><h2>Restaurants & Travel Spots</h2><p>Bali and Lisbon</p></div></div>
+    <div class="vids">
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b9b4901c5f7d9a68fade6dc6eb9a69d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e005657db8b6d88e1db878fd45a8690d.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Mliano · Canggu, Bali</div><div class="sub">Organic Video</div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d6a73da543721ab01c39333cb88d78c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a295e7981c1b15e573b75209043f3c90.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Leap Terrace · Lisbon</div><div class="sub">Voiceover Review · Restaurant</div>
+        </div>
+        <div class="vid">
+          <div class="vid-frame">
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/85d03d6be6ef41dbcbb6422ac1adb0e9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/644ff322a7347ff6eac24fbe50fd42eb.jpg" preload="none" playsinline></video>
+            <div class="play"><span>▶</span></div>
+          </div>
+          <div class="caption">Stage35 + Uber · Lisbon</div><div class="sub">Voiceover Review · Restaurant</div>
         </div>
     </div>
   </div>
