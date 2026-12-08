@@ -216,7 +216,7 @@
     display: grid; place-items: center; font-size: 24px; padding-left: 5px; transition: transform .3s;
   }
   .vid:hover .play span { transform: scale(1.08); }
-  .vid.playing .play { opacity: 0; }
+  .vid.playing .play { opacity: 0; pointer-events: none; }
   .vid .caption { margin-top: 14px; font-weight: 700; font-size: 15px; }
   .vid .sub { font-size: 13px; opacity: .7; }
   .vid-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
@@ -911,13 +911,13 @@
         <div class="case-vids">
           <div class="vid">
             <div class="vid-frame">
-              <video src="videos/cepsa-1.mp4" poster="videos/cepsa-1.jpg" preload="none" playsinline></video>
+              <video src="videos/cepsa-1.mp4" poster="videos/cepsa-1.jpg" preload="none" playsinline webkit-playsinline></video>
               <div class="play"><span>▶</span></div>
             </div>
           </div>
           <div class="vid">
             <div class="vid-frame">
-              <video src="videos/cepsa-2.mp4" poster="videos/cepsa-2.jpg" preload="none" playsinline></video>
+              <video src="videos/cepsa-2.mp4" poster="videos/cepsa-2.jpg" preload="none" playsinline webkit-playsinline></video>
               <div class="play"><span>▶</span></div>
             </div>
           </div>
@@ -931,7 +931,7 @@
           <div class="case-vids single">
             <div class="vid">
               <div class="vid-frame">
-                <video src="videos/chemz-1.mp4" poster="videos/chemz-1.jpg" preload="none" playsinline></video>
+                <video src="videos/chemz-1.mp4" poster="videos/chemz-1.jpg" preload="none" playsinline webkit-playsinline></video>
                 <div class="play"><span>▶</span></div>
               </div>
             </div>
@@ -1095,21 +1095,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0624b89a7e63f35b5344a04c75bf864d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b40ddd1cfbfd6bbca6ae0566f3b90697.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0624b89a7e63f35b5344a04c75bf864d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b40ddd1cfbfd6bbca6ae0566f3b90697.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d349aab3a271ee0a82656428d80bf911.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70bcfb2bdb63c5752a231d58e81d09bc.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d349aab3a271ee0a82656428d80bf911.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70bcfb2bdb63c5752a231d58e81d09bc.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b2bd2beba7a4f6febcaa3fbefafb436b.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b7d5ddb5146cf4c39edb95674f6fbbb.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b2bd2beba7a4f6febcaa3fbefafb436b.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b7d5ddb5146cf4c39edb95674f6fbbb.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
@@ -1123,21 +1123,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/88f99e6616b71c7f865d0117ca322d3e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/78b22ffc2fcff50de6a618a44cc07711.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/88f99e6616b71c7f865d0117ca322d3e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/78b22ffc2fcff50de6a618a44cc07711.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/eb156bc756435cad7c99378ab09291eb.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e6fe6d924498ed459ca188d1412489b5.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/eb156bc756435cad7c99378ab09291eb.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e6fe6d924498ed459ca188d1412489b5.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42f15cf01defa7e84f7b41c4a47039c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ac5a567f3fe86d5e70124fd551ca4c38.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42f15cf01defa7e84f7b41c4a47039c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ac5a567f3fe86d5e70124fd551ca4c38.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
@@ -1151,21 +1151,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/682a271b9cf6e2e0349932dfb64816a9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a900f741fc45f5fa20bc4c15cd27ef4f.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/682a271b9cf6e2e0349932dfb64816a9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a900f741fc45f5fa20bc4c15cd27ef4f.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6091a49afbd47cbc6da9e91bb791a733.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70c74b3633322e95dc4a83264a33f665.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6091a49afbd47cbc6da9e91bb791a733.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/70c74b3633322e95dc4a83264a33f665.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6af8786aa00ca404a63a1396a143e7b8.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/edd7818db24106cbe23c1d4121ad38b8.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/6af8786aa00ca404a63a1396a143e7b8.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/edd7818db24106cbe23c1d4121ad38b8.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
@@ -1179,21 +1179,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b859c161cc43fa01dd393c0ec10cb08e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcafb33910593a4c50463cb7f07e42f2.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b859c161cc43fa01dd393c0ec10cb08e.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcafb33910593a4c50463cb7f07e42f2.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5412d646e6d355eb6d90f9dc64f0b0a4.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/c5420a3a9a4e91e50a8dfbb2ea07358e.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5412d646e6d355eb6d90f9dc64f0b0a4.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/c5420a3a9a4e91e50a8dfbb2ea07358e.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ae838a6a739c5afe1575688aa7e09707.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e08981bd81ae6859e2b79f0ecd87fa34.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ae838a6a739c5afe1575688aa7e09707.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e08981bd81ae6859e2b79f0ecd87fa34.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel Experience</div><div class="sub"></div>
@@ -1207,21 +1207,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0ac7bc026615ae561f827398af1fac41.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b90b36c444aaf9f20a1100bc52a0842b.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0ac7bc026615ae561f827398af1fac41.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/b90b36c444aaf9f20a1100bc52a0842b.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">The Dreamland Villa, Bali</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ed5ae518e0e7b0da183d3806aee727f6.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/1be22300f157ad255d0169238a9fd14e.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/ed5ae518e0e7b0da183d3806aee727f6.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/1be22300f157ad255d0169238a9fd14e.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Uluwatu Villa, Bali</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0b484d1e08632fd20e863fbc7112540c.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/69e0db2de837bdfab6b67bbaffd5746b.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/0b484d1e08632fd20e863fbc7112540c.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/69e0db2de837bdfab6b67bbaffd5746b.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Emana Akatara, Bali</div><div class="sub"></div>
@@ -1235,21 +1235,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcdf3ace532065e89c38bd41d9979d27.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/dc5febfb3c553dd15513c182c2b7501e.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/bcdf3ace532065e89c38bd41d9979d27.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/dc5febfb3c553dd15513c182c2b7501e.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/8f556a0380d3072c205b5852f6cbd282.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42bc99f5be46572872ee2e8ae34cd9fc.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/8f556a0380d3072c205b5852f6cbd282.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/42bc99f5be46572872ee2e8ae34cd9fc.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d95b7cd10935cd906949f8e737c6e414.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/7dd8de25d9456eafeb8d5e3a737663f1.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d95b7cd10935cd906949f8e737c6e414.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/7dd8de25d9456eafeb8d5e3a737663f1.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Hotel L’Escalet</div><div class="sub"></div>
@@ -1263,21 +1263,21 @@
     <div class="vids">
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b9b4901c5f7d9a68fade6dc6eb9a69d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e005657db8b6d88e1db878fd45a8690d.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/5b9b4901c5f7d9a68fade6dc6eb9a69d.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/e005657db8b6d88e1db878fd45a8690d.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Mliano · Canggu, Bali</div><div class="sub">Organic Video</div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d6a73da543721ab01c39333cb88d78c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a295e7981c1b15e573b75209043f3c90.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/d6a73da543721ab01c39333cb88d78c5.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/a295e7981c1b15e573b75209043f3c90.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Leap Terrace · Lisbon</div><div class="sub">Voiceover Review · Restaurant</div>
         </div>
         <div class="vid">
           <div class="vid-frame">
-            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/85d03d6be6ef41dbcbb6422ac1adb0e9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/644ff322a7347ff6eac24fbe50fd42eb.jpg" preload="none" playsinline></video>
+            <video src="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/85d03d6be6ef41dbcbb6422ac1adb0e9.mp4" poster="https://lauramartins-ugc-creator.my.canva.site/travel/_assets/video/644ff322a7347ff6eac24fbe50fd42eb.jpg" preload="none" playsinline webkit-playsinline></video>
             <div class="play"><span>▶</span></div>
           </div>
           <div class="caption">Stage35 + Uber · Lisbon</div><div class="sub">Voiceover Review · Restaurant</div>
@@ -1525,21 +1525,30 @@
 
   // Only one video plays at a time, with sound, and only after a click
   function toggleVideo(card, video) {
-    if (!video.paused) {
+    if (video.controls && card.classList.contains('playing')) return; // native controls are handling playback
+    if (!video.paused && !video.ended) {
       video.pause();
       card.classList.remove('playing');
       return;
     }
     if (currentVideo && currentVideo !== video) {
       currentVideo.pause();
-      currentVideo.closest('.vid').classList.remove('playing');
+      const c = currentVideo.closest('.vid'); if (c) c.classList.remove('playing');
     }
-    if (video.readyState === 0) video.load();
+    currentVideo = video;
+    card.classList.add('playing');
     video.muted = false;
-    video.play().then(() => {
-      card.classList.add('playing');
-      currentVideo = video;
-    }).catch(() => {});
+    const fallback = () => {
+      // Some in-app browsers (Instagram, Facebook, TikTok on iPhone) block playback with sound:
+      // try again muted and show the phone's own controls so the viewer can turn sound on.
+      video.muted = true;
+      video.controls = true;
+      const p2 = video.play();
+      if (p2 && p2.catch) p2.catch(() => {});
+    };
+    let p;
+    try { p = video.play(); } catch (e) { fallback(); return; }
+    if (p && p.catch) p.catch(fallback);
   }
 
   // Vimeo players: one plays at a time, with sound, after a click on the site's own play button
@@ -1630,7 +1639,7 @@
         </div>
         <div class="caption"></div><div class="sub"></div>` : `
         <div class="vid-frame">
-          <video src="${v.src}" poster="${v.poster || ''}" preload="none" playsinline></video>
+          <video src="${v.src}" poster="${v.poster || ''}" preload="none" playsinline webkit-playsinline></video>
           <div class="play"><span>▶</span></div>
         </div>
         <div class="caption"></div><div class="sub"></div>`;
