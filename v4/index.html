@@ -655,7 +655,7 @@
     .travel-hero .hero-cta + .hero-cta { margin-left: 0; margin-top: 10px; }
   }
   /* UGC cover collage */
-  #ugc .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; }
+  #ugc .hero .wrap, #travel .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; }
   .ugc-cover { position: relative; height: 470px; }
   .uc-blob { position: absolute; inset: 12% 8% 6%; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--mint)); opacity: .3; filter: blur(40px); }
   .uc-phone { position: absolute; margin: 0; width: 40%; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; border: 6px solid #fff; background: #eee;
@@ -671,7 +671,7 @@
   .uc-tag.t2 { bottom: 6%; left: 12%; color: var(--pink); }
   .uc-tag.t3 { bottom: 12%; right: 2%; }
   @media (max-width: 960px) {
-    #ugc .hero .wrap { grid-template-columns: 1fr; }
+    #ugc .hero .wrap, #travel .hero .wrap { grid-template-columns: 1fr; }
     .ugc-cover { height: 400px; width: min(440px, 100%); margin: 10px auto 0; }
   }
   @media (max-width: 520px) { .ugc-cover { height: 330px; } .uc-tag { font-size: 11.5px; padding: 6px 11px; } }
@@ -995,6 +995,15 @@
       <a href="https://pillar.io/lauracontentclub/checkout/c85d7000-6fc2-11ef-a2a5-3324e96d1c68" target="_blank" rel="noopener" class="btn hero-cta">Schedule a call</a>
       <a href="#travel-work" class="btn ghost hero-cta">See my work</a>
     </div>
+    <div class="ugc-cover travel-cover reveal" aria-hidden="true">
+      <div class="uc-blob"></div>
+      <figure class="uc-phone p1"><img src="../photos/travel-04.jpg" alt="" style="object-position: center 35%"></figure>
+      <figure class="uc-phone p2"><img src="../photos/travel-06.jpg" alt=""></figure>
+      <figure class="uc-phone p3"><img src="../photos/travel-03.jpg" alt="" style="object-position: center 62%"></figure>
+      <span class="uc-tag t1">✈ Travel creator</span>
+      <span class="uc-tag t2">☀ Hotels &amp; stays</span>
+      <span class="uc-tag t3">PT · EN</span>
+    </div>
   </div>
 </header>
 
@@ -1048,16 +1057,13 @@
     <span class="label reveal">Photography</span>
     <h2 class="reveal">Photos that show your place in <span class="hl">real life</span></h2>
     <div class="vids photo-gallery travel-photos">
-        <img src="../photos/01.jpg" alt="" loading="lazy">
-        <img src="../photos/02.jpg" alt="" loading="lazy">
-        <img src="../photos/03.jpg" alt="" loading="lazy">
-        <img src="../photos/04.jpg" alt="" loading="lazy">
-        <img src="../photos/05.jpg" alt="" loading="lazy">
-        <img src="../photos/06.jpg" alt="" loading="lazy">
-        <img src="../photos/07.jpg" alt="" loading="lazy">
-        <img src="../photos/08.jpg" alt="" loading="lazy">
-        <img src="../photos/09.jpg" alt="" loading="lazy">
-        <img src="../photos/10.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-06.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-04.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-03.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-07.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-02.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-01.jpg" alt="" loading="lazy">
+        <img src="../photos/travel-05.jpg" alt="" loading="lazy">
     </div>
   </div>
 </section>
