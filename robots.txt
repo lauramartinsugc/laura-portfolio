@@ -24,4 +24,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://lauramartinsugc.github.io/laura-portfolio/sitemap.xml
+Sitemap: https://lauracontentclub.com/sitemap.xml
