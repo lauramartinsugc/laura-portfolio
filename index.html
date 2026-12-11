@@ -2215,8 +2215,10 @@
     try {
       const ac = new AbortController();
       const timer = setTimeout(() => ac.abort(), 12000);
-      const r = await fetch('https://formsubmit.co/ajax/lauramartinsugc@gmail.com', {
-        method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      const payload = { access_key: 'dccad986-28de-4555-aeac-e5bca194996f', subject: data._subject, from_name: 'Portfolio · ' + (data.name || ''),
+        replyto: data.email, name: data.name, email: data.email, brand: data.brand, category: data.category, message: data.message };
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
       });
       clearTimeout(timer);
       const res = await r.json().catch(() => ({}));
