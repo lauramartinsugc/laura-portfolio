@@ -2206,15 +2206,25 @@
     data._template = 'table';
     data._replyto = data.email;
     btn.disabled = true; btn.textContent = 'Sending…'; briefMsg.textContent = '';
+    const mailFallback = () => {
+      const body = 'Name: ' + (data.name || '') + '\nEmail: ' + (data.email || '') + '\nBrand: ' + (data.brand || '') +
+                   '\nCategory: ' + (data.category || '') + '\n\n' + (data.message || '');
+      location.href = 'mailto:lauramartinsugc@gmail.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+      briefMsg.textContent = 'Your email app is opening with your brief ready to send. If it doesn’t, write to lauramartinsugc@gmail.com.';
+    };
     try {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 12000);
       const r = await fetch('https://formsubmit.co/ajax/lauramartinsugc@gmail.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+        method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
       });
-      if (!r.ok) throw new Error();
+      clearTimeout(timer);
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'not sent');
       brief.reset();
       briefMsg.textContent = 'Thank you! I will reply within 12–24 h.';
     } catch (err) {
-      briefMsg.textContent = 'Something went wrong. Please email lauramartinsugc@gmail.com.';
+      mailFallback();
     }
     btn.disabled = false; btn.textContent = 'Send brief →';
   });
