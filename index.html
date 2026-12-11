@@ -1190,6 +1190,16 @@
           <p>Laura truly exceeded expectations with her visually stunning and professional UGC videos! Her deep understanding made collaborating with her a breeze.</p>
           <strong>Anastasia · Skycop</strong>
         </div>
+        <div class="quote">
+          <div class="mark">“</div>
+          <p>We watched the video and it turned out truly incredible. We loved the result: so natural, authentic and perfectly aligned with what we were looking for. Thank you again for the excellent work and for the care you put into the brand!</p>
+          <strong>Júlia · Cecotec</strong>
+        </div>
+        <div class="quote">
+          <div class="mark">“</div>
+          <p>The video looks amazing, we absolutely love how relatable and authentic it turned out. It perfectly captures the “vacation glow” we were aiming for.</p>
+          <strong>Naja · Byrokko</strong>
+        </div>
       </div>
     </div>
     <div class="testi-dots" id="dots"></div>
@@ -2103,7 +2113,9 @@
   const quotes = track.children.length;
   let idx = 0;
   const step = () => track.children[0].getBoundingClientRect().width + 24;
-  const go = i => { idx = (i + quotes) % quotes; track.style.transform = `translateX(-${idx * step()}px)`; };
+  const maxShift = () => Math.max(0, track.scrollWidth - track.parentElement.getBoundingClientRect().width);
+  const stops = () => Math.ceil(maxShift() / step() - 0.05) + 1;
+  const go = i => { const n = stops(); idx = (i + n) % n; track.style.transform = `translateX(-${Math.min(idx * step(), maxShift())}px)`; };
   const dotsEl = document.getElementById('dots');
   for (let d = 0; d < quotes; d++) {
     const b = document.createElement('button');
@@ -2111,7 +2123,7 @@
     b.onclick = () => go(d);
     dotsEl.appendChild(b);
   }
-  const markDots = () => [...dotsEl.children].forEach((b, k) => b.classList.toggle('on', k === idx));
+  const markDots = () => [...dotsEl.children].forEach((b, k) => { b.hidden = k >= stops(); b.classList.toggle('on', k === idx); });
   const go0 = go;
   const goDots = i => { go0(i); markDots(); };
   markDots();
@@ -2122,7 +2134,7 @@
   track.parentElement.addEventListener('mouseenter', () => testiPaused = true);
   track.parentElement.addEventListener('mouseleave', () => testiPaused = false);
   setInterval(() => { if (!testiPaused && !document.hidden) goDots(idx + 1); }, 6000);
-  addEventListener('resize', () => go(idx));
+  addEventListener('resize', () => { go(idx); markDots(); });
 
   // Keyboard access for video cards
   document.querySelectorAll('.vid').forEach(card => {
