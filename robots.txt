@@ -1,4 +1,4 @@
-# Laura Martins — UGC & Travel Content Creator (Lisbon, Portugal)
+# Laura Martins · UGC & Travel Content Creator (Lisbon, Portugal)
 User-agent: *
 Allow: /
 Disallow: /v3/
